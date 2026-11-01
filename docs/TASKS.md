@@ -48,14 +48,15 @@ Format: **Goal** · **Files** · **Done when** · **Verify**
   **Files:** `.claude/settings.json`, `.claude/hooks/block-git-writes.mjs`, `.claude/skills/next-task/SKILL.md`.
   **Verify:** ask the agent to run `git status` (works) and `git add .` (blocked).
 
-- [ ] **T-09 GitHub Actions CI**
+- [x] **T-09 GitHub Actions CI**
   **Goal:** On every push and pull request run `typecheck`, `lint`, `test:unit`.
   **Files:** `.github/workflows/ci.yml`.
   **Done when:** green check on a pull request.
   **Verify:** open the Actions tab on GitHub.
 
-- [ ] **T-10 Slim down the repo (decision first)**
+- [x] **T-10 Slim down the repo (decision first)** — decided: option A, do nothing now; revisit after T-17.
   **Goal:** Decide what to do with heavy media in git history (≈590 MB). Agent only prepares the options and the exact commands; the owner decides and runs them.
+  **Result:** options, numbers and commands in `docs/REPO_SIZE.md`. Most of the size is in the current images, still used by the fallbacks that T-14…T-17 remove — rewrite history once, after those.
 
 ## Phase 1 — Deploy a preview
 
