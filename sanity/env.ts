@@ -22,6 +22,11 @@ export const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET;
 /** True once the minimum public config needed to read published content exists. */
 export const isSanityConfigured = Boolean(projectId && dataset);
 
+// Without Sanity, pages render their empty states (e.g. no events) — say why once, in the server log.
+if (!isSanityConfigured && typeof window === "undefined" && process.env.NODE_ENV !== "test") {
+  console.warn("Sanity is not configured (NEXT_PUBLIC_SANITY_PROJECT_ID / NEXT_PUBLIC_SANITY_DATASET missing) — no CMS content will be shown.");
+}
+
 export function assertConfigured(): { projectId: string; dataset: string } {
   if (!projectId) {
     throw new Error(

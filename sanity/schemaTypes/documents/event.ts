@@ -24,7 +24,7 @@ const WEBSITE_LOCALE_OPTIONS = [
 
 const TOP_EVENT_FIELD_ORDER = ["visibleLocales", "title", "slug", "image", "detailHeroImage", "formattedDescription"];
 
-// Field names deliberately mirror `RorumEvent` in `lib/data.ts` so the
+// Field names deliberately mirror `RorumEvent` in `lib/eventTypes.ts` so the
 // import script's mapping is a near 1:1 transcription, not a redesign.
 // `language`, `date`, `time`, `price`, `address` and the ticket/waitlist/
 // calendar URLs are NOT localized — per the localization model, shared
@@ -89,7 +89,7 @@ export default defineType({
   name: "event",
   title: "Event",
   type: "document",
-  description: "One event shown on the Attend Events page. / Одна подія, що показується на сторінці «Відвідати події».",
+  description: "One event shown on the Attend Events page.",
   // Restricts the Studio Events list's Sort menu to exactly 3 options.
   // Without an explicit `orderings` array, Sanity's schema compiler
   // (`@sanity/schema`'s `guessOrderingConfig`, run by `ObjectType.extend`)
@@ -138,11 +138,7 @@ export default defineType({
         "Which localized versions of the website show this event — controls the Home/Events listing feeds, which " +
         "/[locale]/events/[slug] routes exist (any other locale 404s), which translations are required below, and " +
         "which URLs appear in the sitemap. At least one language must stay selected. This is separate from " +
-        '"Event language" further down, which describes the language spoken AT the event itself. / ' +
-        "Якими мовами показується ця подія на сайті — впливає на стрічку подій на головній і в переліку подій, на " +
-        "те, які маршрути /[locale]/events/[slug] існують (інші мови повертають 404), які переклади обов'язкові " +
-        "нижче, і які URL-адреси потрапляють у sitemap. Має бути обрана хоча б одна мова. Це не те саме, що «Мова " +
-        "події» нижче — там йдеться про мову, якою проводиться сама подія.",
+        '"Event language" further down, which describes the language spoken AT the event itself.',
       initialValue: ["en", "da", "uk"],
       validation: (rule) => rule.required().min(1).error("Select at least one website language for this event."),
     }),
@@ -155,8 +151,7 @@ export default defineType({
       title: "Title",
       type: "internationalizedArrayString",
       description:
-        "Event name. Required for every language selected in \"Show on website languages\" above. / " +
-        "Назва події. Обов'язково для кожної мови, обраної вище в полі «Show on website languages».",
+        "Event name. Required for every language selected in \"Show on website languages\" above.",
       components: { field: EventLocalizedFieldNotice, input: EventLocaleAwareInput },
       validation: requireSelectedEventLocales(),
     }),
@@ -166,7 +161,7 @@ export default defineType({
       title: "Slug",
       type: "slug",
       description:
-        "The event's public URL segment. Click \"Generate\" to build it from the English title, or preserve an existing slug exactly if this event already has one. / Частина публічної URL-адреси події. Натисніть «Generate», щоб створити її з англійської назви, або збережіть наявний слаг без змін, якщо подія вже має URL.",
+        "The event's public URL segment. Click \"Generate\" to build it from the English title, or preserve an existing slug exactly if this event already has one.",
       options: {
         // Reads the `en`-language title entry specifically (not array index
         // 0) so slug generation is correct regardless of which language an
@@ -193,12 +188,12 @@ export default defineType({
       title: "Banner image",
       type: "imageWithAlt",
       description:
-        "Used everywhere this event appears: listing card, homepage, detail hero, Open Graph. Alt text is edited inside this field. / Використовується всюди, де показується подія: картка в списку, головна сторінка, сторінка події, Open Graph. Альтернативний текст редагується всередині цього поля.",
+        "Used everywhere this event appears: listing card, homepage, detail hero, Open Graph. Alt text is edited inside this field.",
       validation: (rule) => rule.required(),
     }),
 
     // --- 3b. Event detail page background image ------------------------------
-    // Deliberately independent from `image` above (see lib/data.ts's
+    // Deliberately independent from `image` above (see lib/eventTypes.ts's
     // "TWO INDEPENDENT IMAGE CONCERNS" comment for the full reasoning). Plain
     // `type: "image"` with no `alt` subfield — same modeling choice already
     // used for seo.ogImage — because this photo is purely decorative (the
@@ -214,11 +209,7 @@ export default defineType({
       description:
         "Optional decorative background shown only at the top of THIS event's own detail page. Not used for the " +
         "listing card, Open Graph/social sharing, or search results — those all use the Banner image above. No " +
-        "alt text needed, this image is decorative. Leave empty to keep showing the Banner image here. / " +
-        "Необов'язкове декоративне фонове зображення лише у верхній частині сторінки САМЕ ЦІЄЇ події. Не " +
-        "використовується для картки в списку, поширення в соцмережах чи результатів пошуку — для цього " +
-        "використовується зображення «Banner image» вище. Альтернативний текст не потрібен, це декоративне " +
-        "зображення. Залиште порожнім, щоб тут і надалі показувалося зображення «Banner image».",
+        "alt text needed, this image is decorative. Leave empty to keep showing the Banner image here.",
     }),
 
     // --- 4-7. Date, time, price, address --------------------------------
@@ -227,7 +218,7 @@ export default defineType({
       title: "Date",
       type: "date",
       fieldset: "factsSection",
-      description: "The event's date. / Дата події.",
+      description: "The event's date.",
       validation: (rule) => rule.required(),
     }),
     defineField({
@@ -235,7 +226,7 @@ export default defineType({
       title: "Time range",
       type: "string",
       fieldset: "factsSection",
-      description: 'E.g. "18:30-21:30". / Напр. «18:30-21:30».',
+      description: 'E.g. "18:30-21:30".',
       validation: (rule) => rule.required(),
     }),
     defineField({
@@ -243,7 +234,7 @@ export default defineType({
       title: "Price",
       type: "string",
       fieldset: "factsSection",
-      description: 'E.g. "295 kr." or "Free". / Напр. «295 крон» або «Безкоштовно».',
+      description: 'E.g. "295 kr." or "Free".',
     }),
     defineField({
       name: "address",
@@ -251,7 +242,7 @@ export default defineType({
       type: "string",
       fieldset: "factsSection",
       description:
-        "Defaults to the site's contact address for new events — override if this specific event is held somewhere else. / За замовчуванням береться контактна адреса сайту для нових подій — змініть, якщо ця подія проходить в іншому місці.",
+        "Defaults to the site's contact address for new events — override if this specific event is held somewhere else.",
       initialValue: async (_value, context) => {
         const client = context.getClient({ apiVersion: "2025-02-19" });
         const contactInfo = await client.fetch<{ shortAddress?: string } | null>(
@@ -266,8 +257,7 @@ export default defineType({
       title: "Formatted description",
       type: "internationalizedArrayBodyPortableText",
       description:
-        "The event description shown on the detail page and used to derive search/share copy. Supports paragraphs, headings, bold, italic, bullet and numbered lists, and links. Required for every selected website language. / " +
-        "Опис події, що відображається на сторінці події та використовується для створення тексту для пошуку й поширення. Підтримує абзаци, заголовки, жирний і курсивний текст, марковані й нумеровані списки та посилання. Обов'язково для кожної вибраної мови сайту.",
+        "The event description shown on the detail page and used to derive search/share copy. Supports paragraphs, headings, bold, italic, bullet and numbered lists, and links. Required for every selected website language.",
       components: { input: EventLocaleAwareInput },
       validation: requireSelectedEventLocales({ isValueEmpty: (value) => !hasMeaningfulPortableText(value) }),
     }),
@@ -280,9 +270,7 @@ export default defineType({
       description:
         "One line per bullet — press Enter to start a new bullet, blank lines are ignored. Add, remove, edit or " +
         "reorder bullets by editing the lines. Required for every language selected in \"Show on website " +
-        "languages\" above. / Один рядок на пункт — натисніть Enter, щоб почати новий пункт, порожні рядки " +
-        "ігноруються. Додавайте, видаляйте, редагуйте чи змінюйте порядок пунктів, редагуючи рядки. Обов'язково для " +
-        "кожної мови, обраної вище в полі «Show on website languages».",
+        "languages\" above.",
       initialValue: [{ _key: "en", _type: "internationalizedArrayTextValue", language: "en", value: WHAT_TO_EXPECT_DEFAULT_EN }],
       components: { input: EventLocaleAwareInput },
       validation: requireSelectedEventLocales(),
@@ -293,7 +281,7 @@ export default defineType({
       type: "array",
       of: [defineArrayMember({ type: "bulletText" })],
       hidden: () => true,
-      description: "Hidden — no page currently renders this list. Data (if any) is preserved. / Приховано — жодна сторінка наразі не показує цей список. Дані (якщо є) збережено.",
+      description: "Hidden — no page currently renders this list. Data (if any) is preserved.",
     }),
 
     // --- 10. Practical Details (Language, Duration, Arrival, Ticket provider) ---
@@ -306,9 +294,7 @@ export default defineType({
       description:
         'Select all languages spoken at this event. This is NOT the same as "Show on ' +
         'website languages" above, which controls which website versions display this event — an event conducted ' +
-        "in English can still be shown only on the Ukrainian website, for example. / Мова, якою ПРОВОДИТЬСЯ сама " +
-        'подія (напр. воркшоп данською). Це НЕ те саме, що «Show on website languages» вище — те поле визначає, ' +
-        "якими мовами сайту показується подія; подія англійською мовою може показуватися лише на українській версії сайту.",
+        "in English can still be shown only on the Ukrainian website, for example.",
       options: { list: ["English", "Danish", "Ukrainian"], layout: "grid" },
       validation: (rule) =>
         rule.unique().custom((value) => {
@@ -325,7 +311,7 @@ export default defineType({
       title: "Duration",
       type: "object",
       fieldset: "practicalSection",
-      description: "How long the event runs. / Тривалість події.",
+      description: "How long the event runs.",
       fields: [
         defineField({
           name: "value",
@@ -362,8 +348,7 @@ export default defineType({
       fieldset: "practicalSection",
       description:
         "Short note about when to arrive. Required for every language selected in \"Show on website languages\" " +
-        "above. / Короткий напис про час прибуття. Обов'язково для кожної мови, обраної вище в полі «Show on " +
-        "website languages».",
+        "above.",
       initialValue: [
         localizedStringValue("en", "Please arrive 5-10 minutes before the event begins."),
         localizedStringValue("da", "Ankom venligst 5-10 minutter, før arrangementet begynder."),
@@ -378,14 +363,14 @@ export default defineType({
       type: "object",
       fieldset: "practicalSection",
       description:
-        "Display-only info about who provides tickets — editable per event, does not change the actual ticket link below. / Інформація для показу про постачальника квитків — редагується для кожної події, не змінює саме посилання на квитки нижче.",
+        "Display-only info about who provides tickets — editable per event, does not change the actual ticket link below.",
       fields: [
         defineField({
           name: "label",
           title: "Ticket provider label",
           type: "internationalizedArrayString",
           description:
-            'The label shown before the ticket provider name. Editable separately for this event in English, Danish and Ukrainian — leave a language blank to use the site-wide default label for that language instead. / Напис перед назвою постачальника квитків. Редагується окремо для цієї події англійською, данською та українською — залиште мову порожньою, щоб використати спільний напис за замовчуванням для цієї мови.',
+            'The label shown before the ticket provider name. Editable separately for this event in English, Danish and Ukrainian — leave a language blank to use the site-wide default label for that language instead.',
           initialValue: [
             localizedStringValue("en", "Ticket provider"),
             localizedStringValue("da", "Billetudbyder"),
@@ -403,7 +388,7 @@ export default defineType({
           name: "value",
           title: "Ticket provider name",
           type: "internationalizedArrayString",
-          description: 'The actual ticketing service name, for example "Billetto". / Фактична назва сервісу продажу квитків, наприклад «Billetto».',
+          description: 'The actual ticketing service name, for example "Billetto".',
           initialValue: [localizedStringValue("en", "Billetto"), localizedStringValue("da", "Billetto"), localizedStringValue("uk", "Billetto")],
           components: { input: EventLocaleAwareInput },
           validation: allOrNothingForSelectedEventLocales(),
@@ -417,7 +402,7 @@ export default defineType({
       title: "Share with Friends",
       type: "array",
       description:
-        "Which sharing actions appear on this event's page, and in what order. Drag to reorder; toggle Enabled to show/hide an action. / Які дії поширення показуються на сторінці події та в якому порядку. Перетягуйте, щоб змінити порядок; вмикайте/вимикайте перемикачем Enabled.",
+        "Which sharing actions appear on this event's page, and in what order. Drag to reorder; toggle Enabled to show/hide an action.",
       of: [
         defineArrayMember({
           type: "object",
@@ -435,7 +420,7 @@ export default defineType({
               title: "Display label",
               type: "internationalizedArrayString",
               description:
-                "Shown to editors here, and used as this action's accessible (screen-reader) name on the site. Required for every language selected in \"Show on website languages\" while this action is enabled — an unchecked (disabled) action never requires a label. / Показується редакторам тут і використовується як назва цієї дії для програм читання з екрана на сайті. Обов'язково для кожної мови, обраної в «Show on website languages», поки ця дія увімкнена — вимкнена дія не потребує напису.",
+                "Shown to editors here, and used as this action's accessible (screen-reader) name on the site. Required for every language selected in \"Show on website languages\" while this action is enabled — an unchecked (disabled) action never requires a label.",
               components: { input: EventLocaleAwareInput },
               validation: requireSelectedEventLocalesForShareAction(),
             }),
@@ -444,7 +429,7 @@ export default defineType({
               title: "Enabled",
               type: "boolean",
               initialValue: true,
-              description: "Uncheck to hide this action on this event without removing it. / Зніміть позначку, щоб приховати цю дію для цієї події без видалення.",
+              description: "Uncheck to hide this action on this event without removing it.",
             }),
           ],
           preview: {
@@ -488,8 +473,7 @@ export default defineType({
       description:
         "Paste the event's Billetto page URL (e.g. https://billetto.dk/e/my-event-billetter-1234567). " +
         "Ticket availability then updates automatically from Billetto — you do not fill in \"Tickets left\" or " +
-        '"Sold out". This link is also used as the "Buy ticket" button. / Вставте посилання на сторінку події в ' +
-        "Billetto — наявність квитків оновлюватиметься автоматично.",
+        '"Sold out". This link is also used as the "Buy ticket" button.',
       components: { field: BillettoTicketNotice },
       validation: (rule) =>
         rule.custom((value) => {
@@ -503,8 +487,7 @@ export default defineType({
       type: "url",
       fieldset: "ticketSection",
       description:
-        "Where guests buy tickets. Leave empty for a Billetto-connected event — the Billetto link above is used. / " +
-        "Куди веде посилання для купівлі квитків. Залиште порожнім для події, підключеної до Billetto.",
+        "Where guests buy tickets. Leave empty for a Billetto-connected event — the Billetto link above is used.",
       hidden: ({ document }) => isBillettoConnected(document),
     }),
     defineField({
@@ -512,7 +495,7 @@ export default defineType({
       title: "Ticket button text",
       type: "internationalizedArrayString",
       fieldset: "ticketSection",
-      description: 'Optional override for the ticket button\'s text — new events start with "Buy Ticket" / "Køb billet" / "Купити квиток". If used, must be filled in for every selected website language. / Необов\'язковий текст кнопки квитків. Якщо заповнено, має бути заповнено для кожної обраної мови сайту.',
+      description: 'Optional override for the ticket button\'s text — new events start with "Buy Ticket" / "Køb billet" / "Купити квиток". If used, must be filled in for every selected website language.',
       initialValue: [
         localizedStringValue("en", "Buy Ticket"),
         localizedStringValue("da", "Køb billet"),
@@ -527,7 +510,7 @@ export default defineType({
       type: "url",
       fieldset: "ticketSection",
       hidden: () => true,
-      description: "Hidden — no add-to-calendar control currently exists on the site. Data (if any) is preserved. / Приховано — на сайті наразі немає елемента «додати в календар». Дані (якщо є) збережено.",
+      description: "Hidden — no add-to-calendar control currently exists on the site. Data (if any) is preserved.",
     }),
     defineField({
       name: "waitlistUrl",
@@ -536,7 +519,7 @@ export default defineType({
       fieldset: "ticketSection",
       hidden: () => true,
       description:
-        "Hidden — no waitlist control currently exists on the site. Data (if any) is preserved. / Приховано — на сайті наразі немає елемента списку очікування. Дані (якщо є) збережено.",
+        "Hidden — no waitlist control currently exists on the site. Data (if any) is preserved.",
     }),
     defineField({
       name: "ticketsLeft",
@@ -544,8 +527,7 @@ export default defineType({
       type: "number",
       fieldset: "ticketSection",
       description:
-        "Number of tickets remaining, if shown. Hidden for a Billetto-connected event — Billetto is the source. / " +
-        "Кількість квитків, що залишилися. Приховано для події, підключеної до Billetto.",
+        "Number of tickets remaining, if shown. Hidden for a Billetto-connected event — Billetto is the source.",
       hidden: ({ document }) => isBillettoConnected(document),
       validation: (rule) => rule.min(0),
     }),
@@ -557,7 +539,7 @@ export default defineType({
       initialValue: false,
       description:
         "Mark the event as sold out. Hidden for a Billetto-connected event — sold-out is derived from Billetto " +
-        "(available = 0). / Позначити подію як розпродану. Приховано для події, підключеної до Billetto.",
+        "(available = 0).",
       hidden: ({ document }) => isBillettoConnected(document),
     }),
 
@@ -574,7 +556,7 @@ export default defineType({
       title: "Short description (legacy)",
       type: "internationalizedArrayText",
       hidden: () => true,
-      description: "Superseded by Event Overview. Hidden from Studio; kept only so already-published events' SEO/share text keeps working until migrated. / Замінено полем «Event Overview». Приховано в Studio; збережено лише для сумісності з уже опублікованими подіями.",
+      description: "Superseded by Event Overview. Hidden from Studio; kept only so already-published events' SEO/share text keeps working until migrated.",
     }),
     defineField({
       name: "practicalDetails",
@@ -582,14 +564,14 @@ export default defineType({
       type: "array",
       hidden: () => true,
       of: [defineArrayMember({ type: "practicalDetail" })],
-      description: "Superseded by the dedicated Address/Duration/Arrival/Ticket provider fields above. Hidden from Studio. / Замінено окремими полями «Адреса»/«Тривалість»/«Прибуття»/«Постачальник квитків» вище. Приховано в Studio.",
+      description: "Superseded by the dedicated Address/Duration/Arrival/Ticket provider fields above. Hidden from Studio.",
     }),
     defineField({
       name: "ticketProvider",
       title: "Ticket provider name (legacy)",
       type: "string",
       hidden: () => true,
-      description: "Superseded by the localized Ticket provider field above. Hidden from Studio. / Замінено локалізованим полем «Постачальник квитків» вище. Приховано в Studio.",
+      description: "Superseded by the localized Ticket provider field above. Hidden from Studio.",
     }),
   ].sort((a, b) => {
       const aIndex = TOP_EVENT_FIELD_ORDER.indexOf(a.name);

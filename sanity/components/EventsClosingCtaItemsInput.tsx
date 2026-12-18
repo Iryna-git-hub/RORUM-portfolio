@@ -47,8 +47,7 @@ export function EventsClosingCtaItemsInput(props: ArrayOfObjectsInputProps) {
         </Text>
         <Text size={1} muted>
           This prompt&rsquo;s question and link text come from Shared form messages, not from this page — edit them
-          there. / Текст цього запитання та посилання береться зі спільних повідомлень форми (Shared form messages), а
-          не з цієї сторінки — редагуйте його там.
+          there.
         </Text>
         <Button as={IntentLink} intent="edit" params={{ id: "formMessages", type: "formMessages" }} text="Edit shared form messages" tone="primary" mode="ghost" />
       </Stack>

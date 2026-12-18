@@ -98,14 +98,13 @@ export function CateringOfferItemsInput(props: ArrayOfObjectsInputProps) {
         Offering categories
       </Text>
       <Text size={1} muted>
-        Each card below is one &ldquo;What We Offer&rdquo; bullet on the Catering page. / Кожна картка нижче — це один пункт
-        розділу &ldquo;Що ми пропонуємо&rdquo; на сторінці кейтерингу.
+        Each card below is one &ldquo;What We Offer&rdquo; bullet on the Catering page.
       </Text>
       {props.renderDefault({ ...props, schemaType: schemaTypeWithDisabledActions })}
       <Card padding={3} radius={2} border tone="primary">
         <Stack space={3}>
           <Text size={1} muted>
-            Adds a new offering card at the end of the list. / Додає нову картку пропозиції в кінець списку.
+            Adds a new offering card at the end of the list.
           </Text>
           <Box>
             <Button text="+ Add offering category" tone="primary" disabled={adding} onClick={addOffering} />

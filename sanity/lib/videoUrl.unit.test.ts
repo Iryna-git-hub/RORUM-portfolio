@@ -106,15 +106,16 @@ describe("videoUrlValidationMessage", () => {
     expect(videoUrlValidationMessage("https://example.com/video.mp4")).toBeUndefined();
   });
 
-  it("gives a provider-specific bilingual message for a YouTube link", () => {
+  it("gives a provider-specific English-only message for a YouTube link", () => {
     const message = videoUrlValidationMessage("https://www.youtube.com/watch?v=abc123");
     expect(message).toContain("YouTube");
-    expect(message).toContain("не можна відтворити напряму");
+    expect(message).toContain("can't be played directly here");
+    expect(message).not.toMatch(/\p{Script=Cyrillic}/u);
   });
 
-  it("gives the generic bilingual message for an ordinary webpage link", () => {
+  it("gives the generic English-only message for an ordinary webpage link", () => {
     const message = videoUrlValidationMessage("https://example.com/about-us");
     expect(message).toContain("direct link to a video file");
-    expect(message).toContain("Це має бути пряме посилання");
+    expect(message).not.toMatch(/\p{Script=Cyrillic}/u);
   });
 });

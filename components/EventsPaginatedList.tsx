@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { EventList, defaultEventCardMessages, type EventCardMessages } from "@/components/EventCard";
-import type { RorumEvent } from "@/lib/data";
+import type { RorumEvent } from "@/lib/eventTypes";
 import { localizedHref, type Locale } from "@/lib/i18n";
 import { defaultEventsEmptyStateText, type EventsEmptyStateText } from "@/shared/eventFilterDefinitions";
 

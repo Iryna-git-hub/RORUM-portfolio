@@ -14,7 +14,7 @@ vi.mock("@/lib/siteSettings", () => ({
 
 import { localizedPageMetadata } from "./seo";
 import { resolveEventShareData } from "./eventSharing";
-import type { RorumEvent } from "./data";
+import type { RorumEvent } from "@/lib/eventTypes";
 import { plainTextToPortableText } from "./portableText";
 
 beforeEach(() => {
@@ -218,7 +218,6 @@ describe("Event detail metadata — canonical share-data integration", () => {
       slug: "without-images",
       title: "Fallback event",
       formattedDescription: plainTextToPortableText("Fallback description"),
-      image: "/images/hero.jpg",
     } as RorumEvent;
     const share = resolveEventShareData(event, "en");
     const metadata = await localizedPageMetadata({

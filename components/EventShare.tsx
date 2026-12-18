@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 import { useMemo, useState } from "react";
 import { Link2, Mail, Share2 } from "lucide-react";
 import { SocialIcon } from "@/components/SocialIcon";
-import type { ShareAction } from "@/lib/data";
+import type { ShareAction } from "@/lib/eventTypes";
 import { buildEventShareLinks, buildNativeSharePayload, type EventShareLinks } from "@/lib/eventSharing";
 
 const DEFAULT_LINK_COPIED_MESSAGE = "Link copied";

@@ -27,8 +27,7 @@ export function BillettoTicketNotice(props: StringFieldProps) {
             &ldquo;Tickets left&rdquo; and &ldquo;Sold out&rdquo; fields are
             hidden while this link is connected — the website reads the live
             number from Billetto and uses this link as the &ldquo;Buy
-            ticket&rdquo; button. / Наявність квитків керується автоматично
-            через Billetto.
+            ticket&rdquo; button.
           </Text>
         </Card>
       ) : null}

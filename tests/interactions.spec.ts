@@ -1,7 +1,7 @@
 import { deflateSync } from "node:zlib";
 import { devices, expect, test, type BrowserContext } from "@playwright/test";
 import { localizedHref } from "@/lib/i18n";
-import { STATIC_ROUTES } from "./routes";
+import { SAMPLE_EVENT_ROUTE, STATIC_ROUTES } from "./routes";
 import { gotoAndStabilize } from "./support";
 
 // Same bandwidth-safety convention as tests/draft-mode.spec.ts and
@@ -235,7 +235,7 @@ test.describe("events listing", () => {
 
 test.describe("event detail", () => {
   test("Buy Ticket control renders as a real button-sized target", async ({ page }) => {
-    await gotoAndStabilize(page, "/events/copenhagen-makers-dinner");
+    await gotoAndStabilize(page, SAMPLE_EVENT_ROUTE);
     const ticket = page.getByRole("link", { name: "Buy Ticket" });
     await expect(ticket).toBeVisible();
     const box = await ticket.boundingBox();

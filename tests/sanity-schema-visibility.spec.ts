@@ -590,12 +590,12 @@ test.describe("mediaItem.ts — a video needs at least one usable source before 
     return { kind: "video", ...overrides };
   }
 
-  test("neither videoFile nor videoUrl -> blocking, bilingual error", () => {
+  test("neither videoFile nor videoUrl -> blocking, English-only error", () => {
     const validate = captureCustomValidator(mediaItemType as unknown as FieldDef);
     const result = validate(videoValue(), {});
     expect(result).not.toBe(true);
     expect(String(result)).toContain("needs either an uploaded video file or a valid direct video URL");
-    expect(String(result)).toContain("Відео потребує");
+    expect(String(result)).not.toMatch(/\p{Script=Cyrillic}/u);
   });
 
   test("uploaded videoFile only -> valid", () => {

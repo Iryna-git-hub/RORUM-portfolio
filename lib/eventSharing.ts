@@ -1,6 +1,6 @@
 import type { Locale } from "@/lib/i18n";
 import { localizedHref } from "@/lib/i18n";
-import type { RorumEvent } from "@/lib/data";
+import type { RorumEvent } from "@/lib/eventTypes";
 import { buildUrl, SITE_ORIGIN } from "@/shared/siteIdentity";
 import { portableTextToPlainText } from "@/lib/portableText";
 
@@ -26,10 +26,9 @@ export interface EventShareLinks {
  * Absolutizes an event image candidate against the deployed site origin.
  *
  * `sanityEventToRorumEvent()` (lib/sanityEvents.ts) can resolve `event.image`
- * to a **relative** path — either the generic `/images/hero.jpg` UI
- * placeholder, or a static-seed event banner such as
- * `/images/events/banners/community-reset-night.png` (lib/data.ts) — for any
- * event that has no image asset of its own in Sanity. `seo.ogImageUrl` /
+ * Event images are normally absolute Sanity CDN URLs, but a hand-built
+ * event (tests, legacy seed data) may carry a **relative** path such as
+ * `/images/events/banners/community-reset-night.png`. `seo.ogImageUrl` /
  * `socialImageUrl` are already-absolute Sanity CDN URLs in practice, but are
  * routed through the same guard for a single, consistent absolutization
  * point rather than trusting each source's shape individually.
@@ -61,18 +60,12 @@ export function resolveEventShareData(
     description,
     text: description || fallbackShareText,
     url: buildUrl(SITE_ORIGIN, localizedHref(`/events/${event.slug}`, locale)),
-    // The mapper's generic /images/hero.jpg is only an emergency UI
-    // placeholder, not an event-specific banner. Leave that case empty so
-    // localizedPageMetadata can prefer the manager's site-wide social image
-    // before falling back to the same static hero as its final safety net.
+    // An event with no image at all leaves this empty, so
+    // localizedPageMetadata can use the manager's site-wide social image.
     // The surviving candidate is always absolutized (see
     // toAbsoluteEventImage) so `shareData.image` is guaranteed absolute for
     // every consumer, including JSON-LD.
-    image: toAbsoluteEventImage(
-      event.seo?.ogImageUrl ||
-        event.socialImageUrl ||
-        (event.image && event.image !== "/images/hero.jpg" ? event.image : undefined),
-    ),
+    image: toAbsoluteEventImage(event.seo?.ogImageUrl || event.socialImageUrl || event.image),
     imageAlt: event.seo?.ogImageAlt || event.imageAlt || undefined,
   };
 }

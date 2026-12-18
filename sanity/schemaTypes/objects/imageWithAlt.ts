@@ -104,7 +104,7 @@ export default defineType({
   title: "Image",
   type: "image",
   description:
-    "An image with required alt text for accessibility. / Зображення з обов'язковим альтернативним текстом для доступності.",
+    "An image with required alt text for accessibility.",
   options: { hotspot: true },
   fields: [
     defineField({
@@ -112,7 +112,7 @@ export default defineType({
       title: "Alt text",
       type: "internationalizedArrayString",
       description:
-        "Describes the image for screen readers and search engines. Required. / Опис зображення для програм читання з екрана та пошукових систем. Обов'язково.",
+        "Describes the image for screen readers and search engines. Required.",
       hidden: ({ document, path }) => shouldSkipAltRequirement(document, path as PathSegment[] | undefined),
       // Scoped internally to `event` documents only (checks the live
       // document `_type`) — Home/About/etc. render this exact same field

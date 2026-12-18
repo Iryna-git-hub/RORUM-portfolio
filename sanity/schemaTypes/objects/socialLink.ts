@@ -49,13 +49,13 @@ export default defineType({
   title: "Social link",
   type: "object",
   description:
-    "One social media link shown on the contact page. / Одне посилання на соцмережу, що показується на сторінці контактів.",
+    "One social media link shown on the contact page.",
   fields: [
     defineField({
       name: "icon",
       title: "Platform",
       type: "string",
-      description: "Which platform this link is for. / Для якої платформи це посилання.",
+      description: "Which platform this link is for.",
       options: {
         list: [...SELECTABLE_PLATFORMS],
       },
@@ -79,14 +79,14 @@ export default defineType({
       name: "href",
       title: "URL",
       type: "url",
-      description: "Full profile URL. / Повна URL-адреса профілю.",
+      description: "Full profile URL.",
       validation: (rule) => rule.required().uri({ scheme: ["http", "https", "whatsapp"] }),
     }),
     defineField({
       name: "label",
       title: "Accessible label",
       type: "internationalizedArrayString",
-      description: 'E.g. "Instagram" — read by screen readers. Required in English, Danish and Ukrainian. / Напр. «Instagram» — читається програмами читання з екрана. Обов\'язково англійською, данською та українською.',
+      description: 'E.g. "Instagram" — read by screen readers. Required in English, Danish and Ukrainian.',
       validation: requireAllLanguages(),
       components: { input: SocialLinkLabelInput },
     }),
@@ -95,7 +95,7 @@ export default defineType({
       title: "Brand color (hex) — no longer used",
       type: "string",
       description:
-        "The hover background color is now derived automatically from the selected platform — this field is kept only for old data and has no effect. / Колір фону при наведенні тепер визначається автоматично за платформою — це поле збережено лише для старих даних і більше не впливає на сайт.",
+        "The hover background color is now derived automatically from the selected platform — this field is kept only for old data and has no effect.",
       hidden: true,
     }),
   ],

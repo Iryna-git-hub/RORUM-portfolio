@@ -100,7 +100,7 @@ export function EventsFiltersInput(props: ArrayOfObjectsInputProps) {
     if (!member) {
       return (
         <Text key={itemKey} size={1} muted>
-          Missing — this row doesn&rsquo;t exist yet on this document. / Відсутнє — цього рядка ще немає в цьому документі.
+          Missing — this row doesn&rsquo;t exist yet on this document.
         </Text>
       );
     }
@@ -164,7 +164,7 @@ export function EventsFiltersInput(props: ArrayOfObjectsInputProps) {
             <Card padding={3} radius={2} border tone="transparent">
               <Stack space={2}>
                 <Text size={1} muted>
-                  Group heading shown above these options. / Заголовок групи, що показується над цими варіантами.
+                  Group heading shown above these options.
                 </Text>
                 {renderRow(group.headingItemKey)}
               </Stack>
@@ -217,7 +217,7 @@ export function EventsFiltersInput(props: ArrayOfObjectsInputProps) {
           Filter messages
         </Text>
         <Text size={1} muted>
-          Text shown around the filters, not tied to one specific group. / Текст навколо фільтрів, не прив&rsquo;язаний до конкретної групи.
+          Text shown around the filters, not tied to one specific group.
         </Text>
         <Stack space={2}>{MESSAGE_ROWS.map((row) => renderRow(row.itemKey))}</Stack>
       </Stack>
@@ -228,7 +228,7 @@ export function EventsFiltersInput(props: ArrayOfObjectsInputProps) {
             Other items
           </Text>
           <Text size={1} muted>
-            Unrecognized rows kept visible rather than hidden. / Нерозпізнані рядки залишено видимими, а не приховано.
+            Unrecognized rows kept visible rather than hidden.
           </Text>
           <Box>{props.renderDefault({ ...props, schemaType: rowsSchemaType, members: otherMembers })}</Box>
         </Stack>

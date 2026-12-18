@@ -15,13 +15,13 @@ export default defineType({
   title: "List item",
   type: "object",
   description:
-    "One short list item (e.g. \"what's included\", \"what to expect\"). / Один короткий пункт списку (напр. «що включено», «чого очікувати»).",
+    "One short list item (e.g. \"what's included\", \"what to expect\").",
   fields: [
     defineField({
       name: "text",
       title: "Text",
       type: "internationalizedArrayString",
-      description: "The item's text. / Текст пункту.",
+      description: "The item's text.",
     }),
   ],
   preview: {

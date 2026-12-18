@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { SAMPLE_EVENT_ROUTE } from "./routes";
 
 test.describe("Locale routing", () => {
   test("English stays unprefixed, Danish and Ukrainian load at their own prefix", async ({ page }) => {
@@ -83,7 +84,7 @@ test.describe("Locale routing", () => {
     // /da/events/<slug> URL, `path` (locale-neutral) must still match the
     // event-detail pattern so the scroll-to-top-on-navigate behavior fires,
     // and `isHome` must be false (not the raw, locale-prefixed pathname).
-    const response = await page.goto("/da/events/mindful-morning-yoga");
+    const response = await page.goto(`/da${SAMPLE_EVENT_ROUTE}`);
     expect(response?.status()).toBe(200);
     await expect(page.locator(".site-shell-inner")).toHaveCount(1);
     await expect(page.locator(".site-shell-home")).toHaveCount(0);

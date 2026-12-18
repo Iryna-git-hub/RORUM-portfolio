@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { RorumEvent } from "@/lib/data";
+import type { RorumEvent } from "@/lib/eventTypes";
 import { buildEventShareLinks, buildNativeSharePayload, resolveEventShareData } from "./eventSharing";
 import { plainTextToPortableText } from "./portableText";
 
@@ -55,8 +55,8 @@ describe("resolveEventShareData", () => {
     expect(resolveEventShareData(event(), "en").image).toBe("https://cdn.sanity.io/event-banner.jpg");
   });
 
-  it("does not let the generic UI placeholder override the site-wide social fallback", () => {
-    expect(resolveEventShareData(event({ image: "/images/hero.jpg", socialImageUrl: undefined }), "en").image)
+  it("leaves the share image empty for an event without any image, so the site-wide social image is used", () => {
+    expect(resolveEventShareData(event({ image: undefined, socialImageUrl: undefined }), "en").image)
       .toBeUndefined();
   });
 

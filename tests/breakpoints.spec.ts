@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { BREAKPOINT_MATRIX } from "./routes";
+import { BREAKPOINT_MATRIX, SAMPLE_EVENT_ROUTE } from "./routes";
 import { gotoAndStabilize } from "./support";
 
 // Protects the specific regressions this migration is required not to
@@ -40,7 +40,7 @@ test.describe("breakpoint transitions", () => {
 
     test(`Buy Ticket control stays a usable width at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
-      await gotoAndStabilize(page, "/events/copenhagen-makers-dinner");
+      await gotoAndStabilize(page, SAMPLE_EVENT_ROUTE);
 
       const ticket = page.getByRole("link", { name: "Buy Ticket" });
       const box = await ticket.first().boundingBox();

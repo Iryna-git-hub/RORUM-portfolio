@@ -304,7 +304,7 @@ export default defineType({
   name: "pageSection",
   title: "Section",
   type: "object",
-  description: "One section of the page, shown in the order sections appear below. / Один розділ сторінки — показується в тому порядку, у якому розділи розташовані нижче.",
+  description: "One section of the page, shown in the order sections appear below.",
   // CateringMenuCategoryInput is the type-level input; it delegates to
   // ContactFormSectionInput / the default input for every non-menu-category
   // section, so every other pageSection instance renders exactly as before.
@@ -316,7 +316,7 @@ export default defineType({
       type: "string",
       readOnly: ({ value }) => Boolean(value),
       validation: (rule) => rule.required(),
-      description: "Stable identifier the website looks this section up by. / Стабільний ідентифікатор, за яким сайт знаходить цей розділ.",
+      description: "Stable identifier the website looks this section up by.",
       hidden: ({ parent }) => isCorrectlyShapedSection(parent as { sectionKind?: string; sectionKey?: string } | undefined),
     }),
     defineField({
@@ -327,7 +327,7 @@ export default defineType({
         list: SECTION_KINDS.map((kind) => ({ title: SECTION_KIND_TITLES[kind], value: kind })),
       },
       validation: (rule) => rule.required(),
-      description: "What kind of section this is — controls which fields below apply. / Тип розділу — визначає, які поля нижче застосовуються.",
+      description: "What kind of section this is — controls which fields below apply.",
       hidden: ({ parent }) => isCorrectlyShapedSection(parent as { sectionKind?: string; sectionKey?: string } | undefined),
     }),
     defineField({
@@ -335,7 +335,7 @@ export default defineType({
       title: "Small label",
       type: "internationalizedArrayString",
       description:
-        'Small eyebrow text above the title, e.g. "Catering" (optional for most sections). For a menu category, this is the short label shown in the horizontal navigation tab, and is required. / Невеликий напис над заголовком (необов\'язково для більшості розділів). Для категорії меню це короткий напис на вкладці горизонтальної навігації, і він обов\'язковий.',
+        'Small eyebrow text above the title, e.g. "Catering" (optional for most sections). For a menu category, this is the short label shown in the horizontal navigation tab, and is required.',
       validation: requiredWhen(({ parent }) => isMenuCategorySection(parent as { sectionKind?: string } | undefined), { skip: skipValidationWhenHidden("label") }),
       hidden: fieldHidden("label"),
       components: { field: EventsStripLabelField, input: CateringAllLanguagesInput },
@@ -345,7 +345,7 @@ export default defineType({
       title: "Title",
       type: "internationalizedArrayString",
       description:
-        "Optional for most sections. For a menu category, this is the category heading, and is required. For a FAQ category, this is the category heading (e.g. \"Events\"), and is required. / Необов'язково для більшості розділів. Для категорії меню це заголовок категорії, і він обов'язковий. Для категорії FAQ це заголовок категорії (напр. «Події»), і він обов'язковий.",
+        "Optional for most sections. For a menu category, this is the category heading, and is required. For a FAQ category, this is the category heading (e.g. \"Events\"), and is required.",
       validation: requiredWhen(
         ({ parent }) => {
           const p = parent as { sectionKind?: string } | undefined;
@@ -361,7 +361,7 @@ export default defineType({
       title: "Text",
       type: "internationalizedArrayText",
       description:
-        "Optional for most sections. For a menu category, this is the category description, and is required. / Необов'язково для більшості розділів. Для категорії меню це опис категорії, і він обов'язковий.",
+        "Optional for most sections. For a menu category, this is the category description, and is required.",
       validation: requiredWhen(({ parent }) => isMenuCategorySection(parent as { sectionKind?: string } | undefined), { skip: skipValidationWhenHidden("text") }),
       hidden: fieldHidden("text"),
       components: { input: CateringAllLanguagesInput },
@@ -397,7 +397,7 @@ export default defineType({
       name: "settings",
       title: "Advanced settings",
       type: "array",
-      description: "Rarely needed — small layout flags such as a visual variant. / Рідко потрібно — невеликі налаштування вигляду.",
+      description: "Rarely needed — small layout flags such as a visual variant.",
       of: [
         defineArrayMember({
           type: "object",

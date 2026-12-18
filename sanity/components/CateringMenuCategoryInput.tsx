@@ -82,7 +82,7 @@ export function CateringMenuCategoryInput(props: ObjectInputProps) {
             Icon
           </Text>
           <Text size={1} muted>
-            Shown in this category&rsquo;s navigation tab. / Показується на вкладці навігації цієї категорії.
+            Shown in this category&rsquo;s navigation tab.
           </Text>
           {iconItem ? (
             <IconPickerInput {...iconInputProps} />

@@ -11,13 +11,13 @@ export default defineType({
   title: "Navigation item",
   type: "object",
   description:
-    "One top-level navigation item — either a direct link or a dropdown. / Один пункт верхнього рівня навігації — пряме посилання або випадаюче меню.",
+    "One top-level navigation item — either a direct link or a dropdown.",
   fields: [
     defineField({
       name: "label",
       title: "Label",
       type: "internationalizedArrayString",
-      description: "The nav item's visible text. / Видимий текст пункту навігації.",
+      description: "The nav item's visible text.",
       validation: (r) =>
         r.custom((v) =>
           (v as { _key: string; language?: string; value?: string }[] | undefined)?.find((x) => x.language === "en" || x._key === "en")
@@ -30,7 +30,7 @@ export default defineType({
       name: "href",
       title: "Path (leave empty for a dropdown)",
       type: "string",
-      description: "Path (leave empty for a dropdown). / Шлях (залиште порожнім для випадаючого меню).",
+      description: "Path (leave empty for a dropdown).",
     }),
     defineField({
       name: "children",
@@ -38,7 +38,7 @@ export default defineType({
       type: "array",
       of: [defineArrayMember({ type: "navChild" })],
       description:
-        "Dropdown links (leave empty for a direct link). / Посилання випадаючого меню (залиште порожнім для прямого посилання).",
+        "Dropdown links (leave empty for a direct link).",
     }),
   ],
   preview: {

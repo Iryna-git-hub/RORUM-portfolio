@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { eventJsonLd, organizationJsonLd, websiteJsonLd } from "./structuredData";
 import { resolveEventShareData } from "./eventSharing";
-import type { RorumEvent } from "./data";
+import type { RorumEvent } from "@/lib/eventTypes";
 import { plainTextToPortableText, portableTextToPlainText } from "./portableText";
 
 describe("organizationJsonLd / websiteJsonLd — no fabricated fields", () => {
@@ -269,8 +269,8 @@ describe("eventJsonLd — consumes resolveEventShareData(), not independently-de
     expect(result.image).not.toBe(event.image);
   });
 
-  it("excludes the generic /images/hero.jpg UI placeholder from the JSON-LD image, same as OG/Twitter", () => {
-    const event = rorumEvent({ image: "/images/hero.jpg", seo: undefined, socialImageUrl: undefined });
+  it("emits no JSON-LD image for an event without any image, same as OG/Twitter", () => {
+    const event = rorumEvent({ image: undefined, seo: undefined, socialImageUrl: undefined });
     const shareData = resolveEventShareData(event, "en");
     expect(shareData.image).toBeUndefined();
 

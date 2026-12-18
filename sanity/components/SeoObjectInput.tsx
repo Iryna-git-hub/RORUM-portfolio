@@ -71,39 +71,33 @@ function bodyValueFor(entries: I18nBodyEntry[] | undefined, locale: PreviewLocal
   return portableTextToPlainText(entries?.find((entry) => entry.language === locale)?.value) || undefined;
 }
 
-/** Manager-friendly bilingual label for a resolved field's source tier — never the old "your override"/raw-technical wording. */
+/** Manager-friendly label for a resolved field's source tier — never the old "your override"/raw-technical wording. */
 function sourceLabel(source: SeoValueSource, field: "title" | "description" | "image", documentType: string | undefined): string {
   if (field === "image") {
     switch (source) {
       case "documentOverride":
-        return documentType === "siteSettings"
-          ? "Site default social image / Загальне зображення сайту для соцмереж"
-          : "Page-specific social image / Зображення для соцмереж, властиве цій сторінці";
+        return documentType === "siteSettings" ? "Site default social image" : "Page-specific social image";
       case "documentContent":
-        return "Generated from the event's own photo / Сформовано з фото події";
+        return "Generated from the event's own photo";
       case "pageDefault":
-        return "This page's approved default image / Затверджене зображення за замовчуванням для сторінки";
+        return "This page's approved default image";
       case "siteDefault":
-        return "Site default image / Загальне зображення сайту";
+        return "Site default image";
       case "emergencyDefault":
-        return "Emergency fallback image / Резервне системне зображення";
+        return "Emergency fallback image";
     }
   }
   switch (source) {
     case "documentOverride":
-      return documentType === "siteSettings"
-        ? "Site default SEO value / Загальне значення SEO сайту"
-        : "Page-specific SEO value / Значення SEO, властиве цій сторінці";
+      return documentType === "siteSettings" ? "Site default SEO value" : "Page-specific SEO value";
     case "documentContent":
-      return field === "title"
-        ? "Generated from event title / Сформовано із заголовка події"
-        : "Generated from event description / Сформовано з опису події";
+      return field === "title" ? "Generated from event title" : "Generated from event description";
     case "pageDefault":
-      return "This page's approved default / Затверджене значення за замовчуванням для сторінки";
+      return "This page's approved default";
     case "siteDefault":
-      return "Site default / Загальне значення сайту";
+      return "Site default";
     case "emergencyDefault":
-      return "Emergency fallback / Резервне системне значення";
+      return "Emergency fallback";
   }
 }
 
@@ -248,7 +242,7 @@ export function SeoObjectInput(props: ObjectInputProps) {
           </Box>
           <Stack space={2}>
             <Text size={1} muted>
-              This is the exact text and image that will be published — not a placeholder. / Це точний текст і зображення, які будуть опубліковані, а не заповнювач.
+              This is the exact text and image that will be published — not a placeholder.
             </Text>
             <Flex gap={3} align="flex-start">
               {resolvedImage.value ? (
@@ -286,8 +280,7 @@ export function SeoObjectInput(props: ObjectInputProps) {
             </Box>
             {anyFieldFellThrough ? (
               <Text size={1} muted>
-                This document&rsquo;s own SEO field is empty for this language — the metadata above is still valid and is exactly what will be emitted. /
-                Власне поле SEO цього документа порожнє для цієї мови — метадані вище дійсні та є точним значенням, яке буде опубліковано.
+                This document&rsquo;s own SEO field is empty for this language — the metadata above is still valid and is exactly what will be emitted.
               </Text>
             ) : null}
           </Stack>

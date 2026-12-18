@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
 import { EventCard, type EventCardMessages } from "@/components/EventCard";
-import type { RorumEvent } from "@/lib/data";
+import type { RorumEvent } from "@/lib/eventTypes";
 
 // Danish + Ukrainian microcopy, exactly as the live `eventMessages`
 // singleton stores it (Part 35 verified these values). The NUMBER comes

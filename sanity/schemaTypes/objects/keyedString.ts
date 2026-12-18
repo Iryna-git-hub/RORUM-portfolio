@@ -12,13 +12,13 @@ export default defineType({
   name: "keyedString",
   title: "Label",
   type: "object",
-  description: "One shared label: an identifying key plus its trilingual text. / Один спільний напис: ідентифікатор і його текст трьома мовами.",
+  description: "One shared label: an identifying key plus its trilingual text.",
   fields: [
     defineField({
       name: "key",
       title: "Key (do not change)",
       type: "string",
-      description: "Stable identifier the website looks this label up by — do not rename existing rows. / Стабільний ідентифікатор, за яким сайт знаходить цей напис — не перейменовуйте наявні рядки.",
+      description: "Stable identifier the website looks this label up by — do not rename existing rows.",
       validation: (rule) => rule.required(),
       readOnly: true,
     }),
@@ -26,7 +26,7 @@ export default defineType({
       name: "value",
       title: "Text",
       type: "internationalizedArrayString",
-      description: "The label's text. / Текст напису.",
+      description: "The label's text.",
     }),
   ],
   preview: {

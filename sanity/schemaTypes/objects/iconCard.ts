@@ -14,14 +14,14 @@ export default defineType({
   title: "Icon card",
   type: "object",
   description:
-    "A small card with an icon, title and optional text — used for service/format cards and \"suitable for\" chips. / Невелика картка з іконкою, заголовком і необов'язковим текстом — для карток послуг/форматів і міток «підходить для».",
+    "A small card with an icon, title and optional text — used for service/format cards and \"suitable for\" chips.",
   fields: [
     defineField({
       name: "icon",
       title: "Icon",
       type: "string",
       description:
-        "Pick the icon that best represents this card — search by name. / Оберіть іконку, яка найкраще відповідає цій картці — пошук за назвою.",
+        "Pick the icon that best represents this card — search by name.",
       components: { input: IconPickerInput },
       validation: (rule) => rule.required(),
     }),
@@ -29,13 +29,13 @@ export default defineType({
       name: "title",
       title: "Title",
       type: "internationalizedArrayString",
-      description: "Card heading. / Заголовок картки.",
+      description: "Card heading.",
     }),
     defineField({
       name: "text",
       title: "Text",
       type: "internationalizedArrayText",
-      description: "Optional short text. / Необов'язковий короткий текст.",
+      description: "Optional short text.",
     }),
   ],
   preview: {

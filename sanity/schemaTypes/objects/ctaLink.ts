@@ -38,13 +38,13 @@ export default defineType({
   title: "Button / link",
   type: "object",
   description:
-    "A button or link with a label and destination. / Кнопка або посилання із написом та адресою призначення.",
+    "A button or link with a label and destination.",
   fields: [
     defineField({
       name: "label",
       title: "Label",
       type: "internationalizedArrayString",
-      description: "The button/link's visible text. / Видимий текст кнопки/посилання.",
+      description: "The button/link's visible text.",
       validation: (rule) =>
         rule.custom((value, context) => {
           if (isEmptyAnnouncementLink(context)) return true;
@@ -59,7 +59,7 @@ export default defineType({
       title: "Destination",
       type: "string",
       description:
-        "An internal path (e.g. /events), an in-page anchor (e.g. #request-private-meeting), or a full external URL. / Внутрішній шлях (напр. /events), якір на сторінці (напр. #request-private-meeting) або повна зовнішня URL-адреса.",
+        "An internal path (e.g. /events), an in-page anchor (e.g. #request-private-meeting), or a full external URL.",
       validation: (rule) =>
         rule.custom((value, context) => {
           if (isEmptyAnnouncementLink(context)) return true;
@@ -71,7 +71,7 @@ export default defineType({
       title: "Per-language destination override (rare)",
       type: "internationalizedArrayString",
       description:
-        "Leave empty for every language unless that language must link somewhere other than the shared Destination above. / Залиште порожнім для всіх мов, окрім випадку, коли для конкретної мови посилання має вести на іншу адресу.",
+        "Leave empty for every language unless that language must link somewhere other than the shared Destination above.",
     }),
   ],
   preview: {

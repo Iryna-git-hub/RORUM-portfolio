@@ -145,8 +145,7 @@ export function IconPickerInput(props: StringInputProps) {
 
       <Text size={1} muted>
         Search the Lucide icon library. If you cannot find an icon, find its name on the Lucide website and paste the name into
-        the search field. / Пошук у бібліотеці іконок Lucide. Якщо ви не можете знайти потрібну іконку, знайдіть її назву на
-        сайті Lucide та вставте цю назву в поле пошуку.{" "}
+        the search field.{" "}
         <a href={LUCIDE_WEBSITE_URL} target="_blank" rel="noopener noreferrer">
           Browse the Lucide icon library ↗
         </a>

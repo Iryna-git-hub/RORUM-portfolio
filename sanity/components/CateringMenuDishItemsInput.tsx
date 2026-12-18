@@ -93,8 +93,7 @@ export function CateringMenuDishItemsInput(props: ArrayOfObjectsInputProps) {
         <Stack space={3}>
           <Text size={1} muted>
             Each dish becomes a card in this category&rsquo;s menu. Fill in a title, description and photo — icon and link
-            fields are not used for dishes. / Кожна страва стає карткою в меню цієї категорії. Заповніть назву, опис і фото —
-            поле іконки та посилання для страв не використовуються.
+            fields are not used for dishes.
           </Text>
           <Box>
             <Button text="+ Add dish" tone="primary" disabled={adding} onClick={addDish} />

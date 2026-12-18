@@ -1,10 +1,11 @@
 import { expect, test, type BrowserContext, type Page } from "@playwright/test";
 import { localizedHref, type Locale } from "@/lib/i18n";
+import { SAMPLE_EVENT_ROUTE } from "./routes";
 import { gotoAndStabilize } from "./support";
 
 const LOCALES: Locale[] = ["en", "da", "uk"];
 const WIDTHS = [390, 768, 1024, 1440] as const;
-const EVENT_PATH = "/events/copenhagen-makers-dinner";
+const EVENT_PATH = SAMPLE_EVENT_ROUTE;
 const LONG_ADDRESS_LINE =
   "Ukraine House in Denmark with an intentionally very long venue name, Strandgade 27B,";
 const LONG_ADDRESS_CITY = "1401 Copenhagen";
@@ -231,7 +232,7 @@ test.describe("Event detail description integration", () => {
       await page.setViewportSize({ width: 1024, height: 900 });
       await gotoAndStabilize(
         page,
-        localizedHref("/events/copenhagen-makers-dinner", locale),
+        localizedHref(EVENT_PATH, locale),
       );
       const description = page.locator(".event-description");
       await expect(description).toBeVisible();

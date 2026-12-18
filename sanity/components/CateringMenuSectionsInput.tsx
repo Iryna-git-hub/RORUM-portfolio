@@ -106,9 +106,7 @@ export function CateringMenuSectionsInput(props: ArrayOfObjectsInputProps) {
         <Stack space={3}>
           <Text size={1} muted>
             Adds a new category card at the end of the list — it starts empty with a default icon you can change right away.
-            To add dishes, open the category and use its own &ldquo;+ Add dish&rdquo; button. / Додає нову картку категорії в
-            кінець списку — вона починається порожньою, зі стандартною іконкою, яку можна одразу змінити. Щоб додати страви,
-            відкрийте категорію та скористайтеся власною кнопкою &laquo;+ Додати страву&raquo;.
+            To add dishes, open the category and use its own &ldquo;+ Add dish&rdquo; button.
           </Text>
           <Box>
             <Button text="+ Add category" tone="primary" disabled={adding} onClick={addCategory} />

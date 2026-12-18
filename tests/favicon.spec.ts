@@ -1,4 +1,5 @@
 import { expect, test, type BrowserContext } from "@playwright/test";
+import { SAMPLE_EVENT_ROUTE } from "./routes";
 import { gotoAndStabilize } from "./support";
 
 const ROUTES = [
@@ -8,7 +9,7 @@ const ROUTES = [
   "/events",
   "/da/events",
   "/uk/events",
-  "/events/community-reset-night",
+  SAMPLE_EVENT_ROUTE,
   "/contact",
 ] as const;
 

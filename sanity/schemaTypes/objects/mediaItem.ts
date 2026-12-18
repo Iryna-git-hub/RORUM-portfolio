@@ -21,7 +21,7 @@ export default defineType({
   name: "mediaItem",
   title: "Photo or video",
   type: "object",
-  description: "One photo, or one video. / Одне фото або одне відео.",
+  description: "One photo, or one video.",
   // Object-level (not field-level): "does this video have a usable source
   // at all" genuinely spans two sibling fields (videoFile OR videoUrl), so
   // one combined check here gives one clear, visible error rather than
@@ -38,7 +38,7 @@ export default defineType({
       const hasFile = !!v.videoFile?.asset;
       const hasValidUrl = !!v.videoUrl?.trim() && isDirectVideoFileUrl(v.videoUrl);
       if (hasFile || hasValidUrl) return true;
-      return "A video needs either an uploaded video file or a valid direct video URL. / Відео потребує завантаженого відеофайлу або прямого посилання на відеофайл.";
+      return "A video needs either an uploaded video file or a valid direct video URL.";
     }),
   fields: [
     defineField({
@@ -53,7 +53,7 @@ export default defineType({
       title: "Photo",
       type: "image",
       options: { hotspot: true },
-      description: "Used when Type is Photo. / Використовується, якщо тип — Фото.",
+      description: "Used when Type is Photo.",
       hidden: ({ parent }) => (parent as { kind?: string } | undefined)?.kind === "video",
     }),
     defineField({
@@ -61,7 +61,7 @@ export default defineType({
       title: "Video file",
       type: "file",
       options: { accept: "video/*" },
-      description: "Used when Type is Video — leave empty if using a video URL below instead. / Використовується, якщо тип — Відео. Залиште порожнім, якщо використовуєте посилання на відео нижче.",
+      description: "Used when Type is Video — leave empty if using a video URL below instead.",
       hidden: ({ parent }) => (parent as { kind?: string } | undefined)?.kind !== "video",
     }),
     defineField({
@@ -69,7 +69,7 @@ export default defineType({
       title: "Video URL (alternative to an uploaded file)",
       type: "string",
       description:
-        'A direct link to a video file, e.g. https://example.com/video.mp4 — used only if no file is uploaded above. A YouTube/Vimeo page link will not work here. / Пряме посилання на відеофайл, напр. https://example.com/video.mp4 — використовується, лише якщо файл вище не завантажено. Посилання на сторінку YouTube/Vimeo тут не працюватиме.',
+        'A direct link to a video file, e.g. https://example.com/video.mp4 — used only if no file is uploaded above. A YouTube/Vimeo page link will not work here.',
       hidden: ({ parent }) => (parent as { kind?: string } | undefined)?.kind !== "video",
       // Keeps the promise this field's own description makes ("a direct
       // link to a video file") honest: without this, a manager could paste
@@ -101,7 +101,7 @@ export default defineType({
       type: "image",
       options: { hotspot: true },
       description:
-        "Not used anywhere on the site — every video (Catering/Event Decoration/Host at RORUM galleries, Home hero) shows its own frame instead, since a separate poster can have a different crop/aspect ratio and look wrong. Hidden from the editing form; kept only so no data is lost if it's ever reconnected. / Ніде на сайті не використовується — кожне відео (галереї «Кейтеринг»/«Оформлення подій»/«Прийом у RORUM», головна відео на Home) показує власний кадр, бо окреме зображення-заставка може мати інше кадрування й виглядати неправильно. Приховано з форми редагування; поле збережено, щоб не втратити дані, якщо його колись знову підключать.",
+        "Not used anywhere on the site — every video (Catering/Event Decoration/Host at RORUM galleries, Home hero) shows its own frame instead, since a separate poster can have a different crop/aspect ratio and look wrong. Hidden from the editing form; kept only so no data is lost if it's ever reconnected.",
       // Hidden unconditionally, site-wide — not just in the 3
       // HorizontalGallery galleries. A read-only audit (raw perspective,
       // published + draft, every `page`/`communityMembershipPage` document,
@@ -123,7 +123,7 @@ export default defineType({
       name: "alt",
       title: "Alt text",
       type: "internationalizedArrayString",
-      description: "Describes the photo/video for screen readers. / Опис фото/відео для програм читання з екрана.",
+      description: "Describes the photo/video for screen readers.",
       // Hidden (Home hero + Home community-teaser background only): both
       // are intentionally decorative — plain CSS background-image behind
       // visible text content, with no role="img"/aria-label anywhere in the
@@ -155,7 +155,7 @@ export default defineType({
       name: "caption",
       title: "Caption",
       type: "internationalizedArrayText",
-      description: "Optional visible caption. / Необов'язковий видимий підпис.",
+      description: "Optional visible caption.",
       // Hidden site-wide: no component anywhere in the codebase renders a
       // media caption (grep-verified — `.caption` has zero consumers).
       // Confirmed via a read-only query first that no published or draft

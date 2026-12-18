@@ -19,7 +19,8 @@ export const STATIC_ROUTES = [
   "/cookie-policy",
 ] as const;
 
-export const SAMPLE_EVENT_ROUTE = "/events/copenhagen-makers-dinner";
+// A real, published Sanity event (with no SEO title override, see seo.spec.ts).
+export const SAMPLE_EVENT_ROUTE = "/events/pitch-practice-evening";
 
 export const ALL_ROUTES = [...STATIC_ROUTES, SAMPLE_EVENT_ROUTE] as const;
 

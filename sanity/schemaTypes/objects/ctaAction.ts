@@ -7,7 +7,7 @@ export default defineType({
   name: "ctaAction",
   title: "Button / link",
   type: "object",
-  description: "A button or link. / Кнопка або посилання.",
+  description: "A button or link.",
   fields: [
     defineField({
       name: "actionKey",
@@ -15,7 +15,7 @@ export default defineType({
       type: "string",
       readOnly: ({ value }) => Boolean(value),
       description:
-        "Only present (and locked) on a built-in required action, e.g. a page's main call to action. New buttons you add don't need one. / Присутній (і заблокований) лише для вбудованої обов'язкової дії. Новим кнопкам ключ не потрібен.",
+        "Only present (and locked) on a built-in required action, e.g. a page's main call to action. New buttons you add don't need one.",
     }),
     defineField({
       name: "label",
@@ -58,7 +58,7 @@ export default defineType({
       title: "Destination",
       type: "string",
       description:
-        "An internal path (e.g. /events), an in-page anchor (e.g. #request), or a full external URL. / Внутрішній шлях, якір на сторінці або повна зовнішня адреса.",
+        "An internal path (e.g. /events), an in-page anchor (e.g. #request), or a full external URL.",
       // Only required while the button is actually shown on the site
       // (`enabled` !== false) — a disabled action renders nothing, so an
       // editor turning a button off shouldn't be blocked from publishing by
@@ -80,7 +80,7 @@ export default defineType({
       title: "Shown on the site",
       type: "boolean",
       initialValue: true,
-      description: "Turn off to hide this button without deleting it. / Вимкніть, щоб приховати кнопку, не видаляючи її.",
+      description: "Turn off to hide this button without deleting it.",
     }),
   ],
   preview: {

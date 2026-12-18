@@ -5,19 +5,19 @@ export default defineType({
   title: "Practical detail",
   type: "object",
   description:
-    "One label/value pair in an event's practical details list. / Одна пара «назва/значення» у списку практичної інформації про подію.",
+    "One label/value pair in an event's practical details list.",
   fields: [
     defineField({
       name: "label",
       title: "Label",
       type: "internationalizedArrayString",
-      description: 'E.g. "Address", "Duration", "Language". / Напр. «Адреса», «Тривалість», «Мова».',
+      description: 'E.g. "Address", "Duration", "Language".',
     }),
     defineField({
       name: "value",
       title: "Value",
       type: "internationalizedArrayString",
-      description: 'The corresponding value, e.g. "2 hours". / Відповідне значення, напр. «2 години».',
+      description: 'The corresponding value, e.g. "2 hours".',
     }),
   ],
   preview: {

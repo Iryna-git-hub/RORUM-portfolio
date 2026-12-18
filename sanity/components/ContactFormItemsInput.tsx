@@ -137,20 +137,18 @@ export function ContactFormItemsInput(props: ArrayOfObjectsInputProps) {
           Form fields
         </Text>
         <Text size={1} muted>
-          The name/email/phone/message fields visitors fill in, in the order shown here. / Поля (ім&rsquo;я, email,
-          телефон, повідомлення), які заповнюють відвідувачі, у показаному тут порядку.
+          The name/email/phone/message fields visitors fill in, in the order shown here.
         </Text>
         {fieldMembers.length === 0 ? (
           <Text size={1} muted>
-            No form fields are configured — the form has nothing to fill in. / Жодного поля форми не налаштовано — у
-            формі немає що заповнювати.
+            No form fields are configured — the form has nothing to fill in.
           </Text>
         ) : null}
         <Box>{props.renderDefault({ ...props, schemaType: fieldsSchemaType, members: fieldMembers })}</Box>
         <Card padding={3} radius={2} border tone="primary">
           <Stack space={3}>
             <Text size={1} muted>
-              Adds a new, empty field at the end of the form. / Додає нове порожнє поле в кінець форми.
+              Adds a new, empty field at the end of the form.
             </Text>
             <Box>
               <Button text="+ Add form field" tone="primary" disabled={adding} onClick={addField} />
@@ -164,8 +162,7 @@ export function ContactFormItemsInput(props: ArrayOfObjectsInputProps) {
           Privacy consent
         </Text>
         <Text size={1} muted>
-          Shown/required is controlled in the card above Items on this section. / Показ/обов&rsquo;язковість
-          керуються карткою вище, над блоком «Items» цього розділу.
+          Shown/required is controlled in the card above Items on this section.
         </Text>
       </Stack>
 
@@ -175,9 +172,7 @@ export function ContactFormItemsInput(props: ArrayOfObjectsInputProps) {
         </Text>
         <Text size={1} muted>
           Optional — fill in both fields below to replace the shared question/link text with Contact&rsquo;s own; leave
-          both empty to keep using the shared default. / Необов&rsquo;язково — заповніть обидва поля нижче, щоб
-          замінити спільний текст запитання/посилання власним для сторінки контактів; залиште порожніми, щоб
-          використовувати спільний текст.
+          both empty to keep using the shared default.
         </Text>
         {renderSingle(faqPromptQuestionMember)}
         {!faqPromptQuestionMember ? (
@@ -203,8 +198,7 @@ export function ContactFormItemsInput(props: ArrayOfObjectsInputProps) {
           <Card padding={3} radius={2} border tone="critical">
             <Stack space={3}>
               <Text size={1}>
-                Missing — the submit button has no configured text. / Відсутнє — для кнопки надсилання не налаштовано
-                текст.
+                Missing — the submit button has no configured text.
               </Text>
               <Box>
                 <Button text="+ Add submit button text" tone="critical" onClick={() => addReservedRow("submitLabel")} />
@@ -224,8 +218,7 @@ export function ContactFormItemsInput(props: ArrayOfObjectsInputProps) {
           <Card padding={3} radius={2} border tone="critical">
             <Stack space={3}>
               <Text size={1}>
-                Missing — nothing is configured to show after a successful submission. / Відсутнє — не налаштовано, що
-                показувати після успішного надсилання.
+                Missing — nothing is configured to show after a successful submission.
               </Text>
               <Box>
                 <Button text="+ Add success message" tone="critical" onClick={() => addReservedRow("successMessage")} />
@@ -241,7 +234,7 @@ export function ContactFormItemsInput(props: ArrayOfObjectsInputProps) {
             Other items
           </Text>
           <Text size={1} muted>
-            Unrecognized rows kept visible rather than hidden. / Нерозпізнані рядки залишено видимими, а не приховано.
+            Unrecognized rows kept visible rather than hidden.
           </Text>
           <Box>{props.renderDefault({ ...props, schemaType: fieldsSchemaType, members: otherMembers })}</Box>
         </Stack>

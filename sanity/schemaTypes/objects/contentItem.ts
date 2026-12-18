@@ -668,7 +668,7 @@ export default defineType({
   title: "Item",
   type: "object",
   description:
-    "A single list entry — fill in only the fields this item actually needs. / Один елемент списку — заповніть лише ті поля, які дійсно потрібні цьому елементу.",
+    "A single list entry — fill in only the fields this item actually needs.",
   fields: [
     defineField({
       name: "itemKey",
@@ -676,7 +676,7 @@ export default defineType({
       type: "string",
       readOnly: ({ value }) => Boolean(value),
       description:
-        "Only present (and locked) on built-in items the website looks up by key, e.g. a specific form-button label. New items you add don't need one. / Присутній (і заблокований) лише для вбудованих елементів, які сайт шукає за ключем. Новим елементам ключ не потрібен.",
+        "Only present (and locked) on built-in items the website looks up by key, e.g. a specific form-button label. New items you add don't need one.",
       hidden: hiddenByItemRole("itemKey"),
     }),
     defineField({
@@ -684,14 +684,14 @@ export default defineType({
       title: "Icon",
       type: "string",
       components: { input: IconPickerInput },
-      description: "Optional icon — search by name. / Необов'язкова іконка — пошук за назвою.",
+      description: "Optional icon — search by name.",
       hidden: hiddenByItemRole("icon"),
     }),
     defineField({
       name: "title",
       title: "Title",
       type: "internationalizedArrayString",
-      description: "Optional heading. Required for some reserved roles (e.g. a FAQ question's Question text, or Contact's Follow-us heading/Submit button/form-field Label) — see this row's own field label above. / Необов'язковий заголовок. Обов'язковий для деяких вбудованих ролей (напр. тексту запитання FAQ або заголовка «Слідкуйте за нами»/кнопки надсилання на сторінці контактів) — див. назву поля вище.",
+      description: "Optional heading. Required for some reserved roles (e.g. a FAQ question's Question text, or Contact's Follow-us heading/Submit button/form-field Label) — see this row's own field label above.",
       // isFieldRequiredByItemRole("title") behaves exactly like the
       // allOrNothingLanguages() this replaces for every role that doesn't
       // list "title" in its requiredFields (see requiredWhen's own doc
@@ -705,7 +705,7 @@ export default defineType({
       name: "text",
       title: "Text",
       type: "internationalizedArrayText",
-      description: "Optional longer text (e.g. a description or answer). Required for some reserved roles (e.g. a FAQ question's Answer text, or Contact's Success message) — see this row's own field label above. / Необов'язковий довший текст. Обов'язковий для деяких вбудованих ролей — див. назву поля вище.",
+      description: "Optional longer text (e.g. a description or answer). Required for some reserved roles (e.g. a FAQ question's Answer text, or Contact's Success message) — see this row's own field label above.",
       validation: requiredWhen(({ document, parent }) => isFieldRequiredByItemRole("text")(document, parent), { skip: skipValidationWhenHiddenByItemRole("text") }),
       hidden: hiddenByItemRole("text"),
       components: { field: ItemRoleAwareFieldLabel, input: CateringAllLanguagesInput },
@@ -714,14 +714,14 @@ export default defineType({
       name: "image",
       title: "Image",
       type: "imageWithAlt",
-      description: "Optional image for this item. / Необов'язкове зображення для цього елемента.",
+      description: "Optional image for this item.",
       hidden: hiddenByItemRole("image"),
     }),
     defineField({
       name: "href",
       title: "Link destination",
       type: "string",
-      description: "Optional — set only if this item links somewhere. For a FAQ question, this is an optional link shown under the answer — requires Link text below too. / Необов'язково — заповніть, лише якщо елемент веде на іншу сторінку. Для запитання FAQ це необов'язкове посилання під відповіддю — також потрібен текст посилання нижче.",
+      description: "Optional — set only if this item links somewhere. For a FAQ question, this is an optional link shown under the answer — requires Link text below too.",
       hidden: hiddenByItemRole("href"),
       validation: (rule) =>
         rule.custom((value: string | undefined, context) => {
@@ -739,7 +739,7 @@ export default defineType({
       title: "Link text / value",
       type: "internationalizedArrayString",
       description:
-        "Optional — link text if this item has its own link, or the trilingual value for a small labeled row. For a FAQ question, this is the optional link's text — requires Link destination above too. / Необов'язково — текст посилання (якщо є) або текст значення для невеликого підпису. Для запитання FAQ це текст необов'язкового посилання — також потрібне посилання-призначення вище.",
+        "Optional — link text if this item has its own link, or the trilingual value for a small labeled row. For a FAQ question, this is the optional link's text — requires Link destination above too.",
       validation: (rule) => [
         allOrNothingLanguages({ skip: skipValidationWhenHiddenByItemRole("label") })(rule),
         rule.custom((value: { value?: unknown }[] | undefined, context) => {
@@ -759,7 +759,7 @@ export default defineType({
       title: "Raw value (not translated)",
       type: "string",
       description:
-        "Only for values that shouldn't be translated, e.g. a bank account number. For a Contact form field, this is the field type. / Лише для значень, які не перекладаються, напр. номер банківського рахунку. Для поля форми контактів це тип поля.",
+        "Only for values that shouldn't be translated, e.g. a bank account number. For a Contact form field, this is the field type.",
       hidden: hiddenByItemRole("value"),
       // ContactFormFieldTypeInput is scoped internally to items matching the
       // "Contact form field" role only — every other item's `value` field
@@ -772,7 +772,7 @@ export default defineType({
       type: "boolean",
       initialValue: false,
       description:
-        "Only for a Bank Detail row — shows a Copy button next to Row value when checked (e.g. for an account number or IBAN), hides it otherwise. Has no effect for any other item role. / Лише для рядка банківських реквізитів — показує кнопку «Копіювати» біля значення, якщо позначено (напр. для номера рахунку чи IBAN), інакше приховує її. Не впливає на жодну іншу роль елемента.",
+        "Only for a Bank Detail row — shows a Copy button next to Row value when checked (e.g. for an account number or IBAN), hides it otherwise. Has no effect for any other item role.",
       hidden: hiddenByItemRole("copyEnabled"),
     }),
   ],

@@ -14,7 +14,7 @@ export default defineType({
   name: "page",
   title: "Page",
   type: "document",
-  description: "A website page, built from an ordered list of sections. / Сторінка сайту, побудована з упорядкованого списку розділів.",
+  description: "A website page, built from an ordered list of sections.",
   fields: [
     defineField({
       name: "pageKey",
@@ -50,7 +50,7 @@ export default defineType({
       title: "Sections",
       type: "array",
       of: [defineArrayMember({ type: "pageSection" })],
-      description: "Drag to reorder — sections appear on the site in this exact order. / Перетягуйте, щоб змінити порядок — розділи показуються на сайті саме в цьому порядку.",
+      description: "Drag to reorder — sections appear on the site in this exact order.",
       // Scoped internally to page-catering-menu-examples only (checks the
       // live document id) — every other page's sections array renders with
       // the unmodified default input, unaffected.

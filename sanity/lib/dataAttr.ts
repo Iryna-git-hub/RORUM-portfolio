@@ -93,7 +93,7 @@ export function sanityEventImageAttr(
 /**
  * `data-sanity` for an `event` document's decorative
  * `detailHeroImage` — independent from `sanityEventImageAttr` above (the
- * banner). See lib/data.ts's "TWO INDEPENDENT IMAGE CONCERNS" comment.
+ * banner). See lib/eventTypes.ts's "TWO INDEPENDENT IMAGE CONCERNS" comment.
  */
 export function sanityEventDetailHeroImageAttr(
   editable: boolean,

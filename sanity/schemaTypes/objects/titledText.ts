@@ -9,19 +9,19 @@ export default defineType({
   title: "Title + text",
   type: "object",
   description:
-    "A reusable title + text pair (About's values, community pillars, numbered steps, etc). / Багаторазова пара «заголовок + текст» (цінності на сторінці «Про нас», принципи спільноти, пронумеровані кроки тощо).",
+    "A reusable title + text pair (About's values, community pillars, numbered steps, etc).",
   fields: [
     defineField({
       name: "title",
       title: "Title",
       type: "internationalizedArrayString",
-      description: "Heading. / Заголовок.",
+      description: "Heading.",
     }),
     defineField({
       name: "text",
       title: "Text",
       type: "internationalizedArrayText",
-      description: "Body text. / Текст.",
+      description: "Body text.",
     }),
   ],
   preview: {

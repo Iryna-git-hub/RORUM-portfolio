@@ -9,13 +9,13 @@ const footerColumn = {
   name: "footerColumn",
   title: "Column",
   fields: [
-    defineField({ name: "title", title: "Column title", type: "internationalizedArrayString", description: 'E.g. "Visit & host", "Services". / Напр. «Відвідати та проводити», «Послуги».' }),
+    defineField({ name: "title", title: "Column title", type: "internationalizedArrayString", description: 'E.g. "Visit & host", "Services".' }),
     defineField({
       name: "links",
       title: "Links",
       type: "array",
       of: [defineArrayMember({ type: "navChild" })],
-      description: "Links in this footer column. / Посилання в цій колонці підвалу.",
+      description: "Links in this footer column.",
     }),
   ],
   preview: {
@@ -32,13 +32,13 @@ export default defineType({
   title: "Footer",
   type: "document",
   description:
-    "The site footer: link columns, legal links row, and copyright line. Contact details come from the shared Contact information document. / Підвал сайту: колонки посилань, рядок юридичних посилань і копірайт. Контактні дані беруться з окремого документа «Контактна інформація».",
+    "The site footer: link columns, legal links row, and copyright line. Contact details come from the shared Contact information document.",
   fields: [
     defineField({
       name: "contactDetailsLabel",
       title: "\"Contact details\" heading",
       type: "internationalizedArrayString",
-      description: 'E.g. "Contact details". / Напр. «Контактна інформація».',
+      description: 'E.g. "Contact details".',
     }),
     defineField({
       name: "columns",
@@ -46,20 +46,20 @@ export default defineType({
       type: "array",
       of: [defineArrayMember(footerColumn)],
       validation: (rule) => rule.max(6),
-      description: "Up to 6 footer link columns. / До 6 колонок посилань у підвалі.",
+      description: "Up to 6 footer link columns.",
     }),
     defineField({
       name: "legalLinks",
       title: "Legal links",
       type: "array",
       of: [defineArrayMember({ type: "navChild" })],
-      description: 'E.g. "Terms and conditions", "Privacy policy", "Cookie policy". / Напр. «Умови та положення», «Політика конфіденційності», «Політика cookie».',
+      description: 'E.g. "Terms and conditions", "Privacy policy", "Cookie policy".',
     }),
     defineField({
       name: "copyrightText",
       title: "Copyright line",
       type: "internationalizedArrayString",
-      description: 'E.g. "© 2026 RORUM. All rights reserved." / Напр. «© 2026 RORUM. Усі права захищено.»',
+      description: 'E.g. "© 2026 RORUM. All rights reserved."',
     }),
   ],
   preview: {

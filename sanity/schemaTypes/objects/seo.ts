@@ -13,7 +13,7 @@ export default defineType({
   title: "Search engine & social sharing",
   type: "object",
   description:
-    "Search-engine and social-sharing metadata for this page. / Метадані для пошукових систем і соцмереж для цієї сторінки.",
+    "Search-engine and social-sharing metadata for this page.",
   components: { input: SeoObjectInput },
   fields: [
     defineField({
@@ -21,7 +21,7 @@ export default defineType({
       title: "Search Result Title",
       type: "internationalizedArrayString",
       description:
-        'Title shown in search results and browser tabs. Write a concise, specific title for each language (approximately 30–60 characters). / Заголовок у результатах пошуку та вкладці браузера. Напишіть короткий і точний заголовок для кожної мови (приблизно 30–60 символів).',
+        'Title shown in search results and browser tabs. Write a concise, specific title for each language (approximately 30–60 characters).',
       // SeoAllLanguagesInput delegates to EventLocaleAwareInput for `event`
       // documents (preserving visibleLocales-gated behavior unchanged) and
       // otherwise always shows EN/DA/UK immediately — see that file's own
@@ -54,7 +54,7 @@ export default defineType({
       title: "Search Result Description",
       type: "internationalizedArrayText",
       description:
-        "Short summary that may appear below the title in search results. Describe this specific page clearly (approximately 120–160 characters). / Короткий опис, який може відображатися під заголовком у пошуку. Чітко опишіть саме цю сторінку (приблизно 120–160 символів).",
+        "Short summary that may appear below the title in search results. Describe this specific page clearly (approximately 120–160 characters).",
       components: { input: SeoAllLanguagesInput },
       validation: (rule) => [
         rule.custom((value) => {
@@ -74,7 +74,7 @@ export default defineType({
       title: "Social Sharing Image",
       type: "image",
       description:
-        "Image used when this page is shared on social networks and messaging apps. / Зображення, яке використовується під час поширення сторінки в соцмережах і месенджерах.",
+        "Image used when this page is shared on social networks and messaging apps.",
       options: { hotspot: true },
       fields: [
         defineField({
@@ -82,7 +82,7 @@ export default defineType({
           title: "Social Sharing Image Alt",
           type: "internationalizedArrayString",
           description:
-            "Briefly describe the image for people using screen readers. Do not add search keywords that are not visible in the image. / Коротко опишіть зображення для людей, які користуються програмами читання з екрана. Не додавайте пошукові слова, яких немає на зображенні.",
+            "Briefly describe the image for people using screen readers. Do not add search keywords that are not visible in the image.",
           components: { input: SeoAllLanguagesInput },
           validation: allOrNothingForSelectedEventLocales(),
         }),

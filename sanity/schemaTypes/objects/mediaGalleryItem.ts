@@ -8,26 +8,26 @@ export default defineType({
   title: "Photo or video",
   type: "object",
   description:
-    "One gallery slot — fill in either a photo or a video link, not both. / Один елемент галереї — заповніть або фото, або посилання на відео, не обидва.",
+    "One gallery slot — fill in either a photo or a video link, not both.",
   fields: [
     defineField({
       name: "image",
       title: "Photo",
       type: "image",
       options: { hotspot: true },
-      description: "Leave empty if this slot is a video. / Залиште порожнім, якщо цей елемент — відео.",
+      description: "Leave empty if this slot is a video.",
     }),
     defineField({
       name: "videoUrl",
       title: "Video URL",
       type: "string",
-      description: "Direct link to a short muted video file, e.g. /videos/... — leave empty if this slot is a photo. / Пряме посилання на короткий відеофайл без звуку — залиште порожнім, якщо цей елемент — фото.",
+      description: "Direct link to a short muted video file, e.g. /videos/... — leave empty if this slot is a photo.",
     }),
     defineField({
       name: "alt",
       title: "Alt text",
       type: "internationalizedArrayString",
-      description: "Describes the photo/video for screen readers. Required. / Опис фото/відео для програм читання з екрана. Обов'язково.",
+      description: "Describes the photo/video for screen readers. Required.",
       validation: (rule) =>
         rule.custom((value) => {
           const en = (value as { _key: string; language?: string; value?: string }[] | undefined)?.find(

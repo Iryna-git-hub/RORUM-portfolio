@@ -1,7 +1,7 @@
 import { LocaleLink as Link } from "@/components/LocaleLink";
 import { CalendarDays, Clock, TicketCheck, TicketX } from "lucide-react";
 import { Card } from "@/components/ui";
-import type { RorumEvent } from "@/lib/data";
+import type { RorumEvent } from "@/lib/eventTypes";
 import { localeTags, type Locale } from "@/lib/i18n";
 import { pickLabel } from "@/lib/sanity-i18n";
 
@@ -130,7 +130,7 @@ export function EventCard({
               ? "grayscale-[70%] saturate-[60%] brightness-[0.85]"
               : "group-hover:saturate-[1.08] group-hover:contrast-[1.04] group-focus-visible:saturate-[1.08] group-focus-visible:contrast-[1.04]"
           }`}
-          style={{ backgroundImage: `url(${event.image ?? "/images/hero.jpg"})` }}
+          style={event.image ? { backgroundImage: `url(${event.image})` } : undefined}
           aria-hidden="true"
         />
         <time

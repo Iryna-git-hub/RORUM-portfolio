@@ -8,7 +8,7 @@ import { Container } from "@/components/ui";
 import { EventShare } from "@/components/EventShare";
 import { EventDescription } from "@/components/EventDescription";
 import { JsonLd } from "@/components/JsonLd";
-import { events as staticEvents, type RorumEvent } from "@/lib/data";
+import type { RorumEvent } from "@/lib/eventTypes";
 import { contactDetails } from "@/lib/siteConfig";
 import { localizedPageMetadata } from "@/lib/seo";
 import { eventJsonLd } from "@/lib/structuredData";
@@ -138,20 +138,18 @@ async function getEventMessages(locale: Locale): Promise<EventDetailMessages> {
   };
 }
 
-// Returns `undefined` both when no event exists at this slug AND when one
-// exists but isn't shown on `locale`'s website version (its own
-// `visibleLocales` doesn't include this locale) — both callers (
+// Returns `undefined` when Sanity isn't configured, when no event exists at
+// this slug, AND when one exists but isn't shown on `locale`'s website
+// version (its own `visibleLocales` doesn't include this locale) — both callers (
 // generateMetadata and the page component below) already treat "no event"
 // as 404/empty-metadata, so a locale-unsupported event and a nonexistent
 // one are handled identically, correctly, with no separate branch needed.
 // Never renders English (or any other locale's) content as a fallback for
 // an unsupported locale.
 async function getEvent(slug: string, locale: Locale, editable = false): Promise<RorumEvent | undefined> {
-    if (!isSanityConfigured) {
-        return staticEvents.find((event) => event.slug === slug);
-    }
+    if (!isSanityConfigured) return undefined;
     const { data: doc } = await sanityFetch({ query: eventBySlugQuery, params: { slug } });
-    if (!doc) return staticEvents.find((event) => event.slug === slug);
+    if (!doc) return undefined;
     const mapped = sanityEventToRorumEvent(doc as SanityEventLike, locale, editable);
     if (!isEventVisibleInLocale(mapped, locale)) return undefined;
     // Billetto-connected events: resolve live availability (Phase 9).
@@ -417,15 +415,12 @@ function InfoGridItem({
 }
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
-    if (!isSanityConfigured) {
-        return staticEvents.filter((event) => event.slug).map((event) => ({ slug: event.slug }));
-    }
+    if (!isSanityConfigured) return [];
     // `sanityFetchStatic` (published, stega:false) — the bare `sanityFetch`
     // reads `draftMode()` here, which throws in `generateStaticParams` (no
     // request scope). Draft events must never create a static path anyway.
     const { data: slugs } = await sanityFetchStatic({ query: allEventSlugsQuery });
-    const resolved = compact(slugs ?? []);
-    return resolved.length ? resolved.map((slug) => ({ slug })) : staticEvents.map((event) => ({ slug: event.slug }));
+    return compact(slugs ?? []).map((slug) => ({ slug }));
 }
 
 // Stays at its default `true`: a brand-new event created in Sanity between
@@ -545,27 +540,30 @@ export default async function EventDetailPage({
           {/*
             Decorative only — independent from `event.image` (the banner
             used by the card, homepage and OG/Twitter/JSON-LD sharing; see
-            lib/data.ts's "TWO INDEPENDENT IMAGE CONCERNS" comment).
+            lib/eventTypes.ts's "TWO INDEPENDENT IMAGE CONCERNS" comment).
             `event.detailHeroImage` already falls back onto the banner URL
             in lib/sanityEvents.ts when this event has no background image
-            of its own, so already-published events render unchanged. No
+            of its own; with no banner either, nothing is drawn and the
+            section keeps its size and plain background color. No
             alt text: the section's own aria-label above already gives this
             region an accessible name, and this image conveys no additional
             information a screen reader needs to announce.
           */}
-          <Image
-            className={
-              event.isSoldOut
-                ? "object-cover grayscale-[70%] saturate-[60%] brightness-[0.85]"
-                : "object-cover"
-            }
-            src={event.detailHeroImage ?? "/images/hero.jpg"}
-            alt=""
-            aria-hidden="true"
-            fill
-            sizes="100vw"
-            priority
-          />
+          {event.detailHeroImage ? (
+            <Image
+              className={
+                event.isSoldOut
+                  ? "object-cover grayscale-[70%] saturate-[60%] brightness-[0.85]"
+                  : "object-cover"
+              }
+              src={event.detailHeroImage}
+              alt=""
+              aria-hidden="true"
+              fill
+              sizes="100vw"
+              priority
+            />
+          ) : null}
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(var(--rgb-dark-brown),0.34)_0%,rgba(var(--rgb-light-green),0.58)_100%),linear-gradient(90deg,rgba(var(--rgb-light-green),0.68)_0%,rgba(var(--rgb-brown),0.26)_62%,rgba(var(--rgb-dark-brown),0.44)_100%)]" />
           <Container className="relative z-1">
             <div className="grid gap-3 max-w-[780px] text-cream max-sm:justify-items-start max-sm:text-left">

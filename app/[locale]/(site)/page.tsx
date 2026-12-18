@@ -20,7 +20,6 @@ import {
   SectionHeader,
   type TrustItem,
 } from "@/components/ui";
-import { events as staticEvents } from "@/lib/data";
 import { getIconCardIcon } from "@/lib/iconCardIcons";
 import { localizedPageMetadata } from "@/lib/seo";
 import { isLocale, type Locale } from "@/lib/i18n";
@@ -182,9 +181,7 @@ async function getData(locale: Locale, editable = false) {
   // `data` is a real (possibly empty) array whenever Sanity is configured —
   // an empty result means "no event is visible on this locale's website"
   // (per that event's own `visibleLocales`), which must render as a
-  // genuinely empty strip, not silently fall back to the hardcoded English
-  // static events. The static fallback is only for the case Sanity itself
-  // isn't configured at all (see the other branch below).
+  // genuinely empty strip. Without Sanity configured the strip is empty too.
   // Phase 3: the Home strip shows UPCOMING events only, via the same shared
   // `isUpcomingEvent` rule the Events listing uses — a past event can never
   // appear in one list but not the other. `revalidate` (below) keeps this
@@ -197,7 +194,7 @@ async function getData(locale: Locale, editable = false) {
             .filter((event) => isUpcomingEvent(event)),
         ),
       )
-    : Promise.resolve(staticEvents.filter((event) => isUpcomingEvent(event)));
+    : Promise.resolve([]);
 
   // Phase 4: availability copy ("10 spots left" / "Sold out") from the SAME
   // localized `eventMessages` singleton the Events listing reads — Home used

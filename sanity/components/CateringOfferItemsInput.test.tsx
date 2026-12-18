@@ -225,11 +225,12 @@ describe("CateringOfferItemsInput — the Add control is below the list, in real
     expect(listNode.compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  it("the Add button's own help text is bilingual (English + Ukrainian) and describes appending to the end of the list", () => {
+  it("the Add button's own help text is English-only and describes appending to the end of the list", () => {
     mockFormValue("page-catering", "philosophy");
     const { props } = fakeProps();
     renderInput(props);
-    expect(screen.getByText(/Adds a new offering card at the end of the list\./)).toBeInTheDocument();
-    expect(screen.getByText(/Додає нову картку пропозиції в кінець списку\./)).toBeInTheDocument();
+    const help = screen.getByText(/Adds a new offering card at the end of the list\./);
+    expect(help).toBeInTheDocument();
+    expect(help.textContent).not.toMatch(/\p{Script=Cyrillic}/u);
   });
 });

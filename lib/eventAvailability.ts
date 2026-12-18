@@ -1,6 +1,6 @@
 import { getBillettoEventAvailability } from "@/lib/billetto";
 import { parseBillettoEventId } from "@/lib/billettoUrl";
-import type { RorumEvent } from "@/lib/data";
+import type { RorumEvent } from "@/lib/eventTypes";
 
 // The ONE place "how many tickets are left for this event, and is it sold
 // out" is decided, for every surface (Home strip, Events listing, Event

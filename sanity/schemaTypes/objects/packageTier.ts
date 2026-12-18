@@ -4,19 +4,19 @@ export default defineType({
   name: "packageTier",
   title: "Package",
   type: "object",
-  description: "One hosting package/pricing tier. / Один тарифний план/пакет для проведення подій.",
+  description: "One hosting package/pricing tier.",
   fields: [
     defineField({
       name: "title",
       title: "Title",
       type: "internationalizedArrayString",
-      description: "Package name. / Назва пакета.",
+      description: "Package name.",
     }),
     defineField({
       name: "price",
       title: "Price line",
       type: "internationalizedArrayString",
-      description: 'E.g. "Price: 2000 kr. ex VAT". / Напр. «Ціна: 2000 крон без ПДВ».',
+      description: 'E.g. "Price: 2000 kr. ex VAT".',
     }),
     defineField({
       name: "items",
@@ -24,7 +24,7 @@ export default defineType({
       type: "array",
       of: [defineArrayMember({ type: "bulletText" })],
       description:
-        "Bullet list of what's included and the time window. / Список того, що входить у пакет, і часові рамки.",
+        "Bullet list of what's included and the time window.",
     }),
   ],
   preview: {

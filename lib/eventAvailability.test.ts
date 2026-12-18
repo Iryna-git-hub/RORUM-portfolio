@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { RorumEvent } from "@/lib/data";
+import type { RorumEvent } from "@/lib/eventTypes";
 
 const getBillettoEventAvailability = vi.fn();
 vi.mock("@/lib/billetto", () => ({ getBillettoEventAvailability: (id: string) => getBillettoEventAvailability(id) }));

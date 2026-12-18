@@ -83,7 +83,7 @@ export function detectWatchPageProvider(url: string): string | undefined {
 }
 
 /**
- * The exact manager-facing validation message (bilingual EN/UK) for an
+ * The exact manager-facing validation message (English, like all Studio help) for an
  * invalid `videoUrl` — used identically by the Studio field's own
  * `validation` and by frontend defense-in-depth checks, so an editor and a
  * developer reading a warning see the same wording.
@@ -93,10 +93,10 @@ export function videoUrlValidationMessage(url: string): string | undefined {
   if (!trimmed) return undefined;
   const provider = detectWatchPageProvider(trimmed);
   if (provider) {
-    return `This must be a direct link to a video file, not a ${provider} page link — ${provider} pages can't be played directly here. Example: https://example.com/video.mp4 / Це має бути пряме посилання на відеофайл, а не посилання на сторінку ${provider} — такі посилання не можна відтворити напряму. Приклад: https://example.com/video.mp4`;
+    return `This must be a direct link to a video file, not a ${provider} page link — ${provider} pages can't be played directly here. Example: https://example.com/video.mp4`;
   }
   if (!isDirectVideoFileUrl(trimmed)) {
-    return "This must be a direct link to a video file ending in .mp4 or .webm (not a webpage link). Example: https://example.com/video.mp4 / Це має бути пряме посилання на відеофайл із розширенням .mp4 або .webm (не посилання на сторінку). Приклад: https://example.com/video.mp4";
+    return "This must be a direct link to a video file ending in .mp4 or .webm (not a webpage link). Example: https://example.com/video.mp4";
   }
   return undefined;
 }

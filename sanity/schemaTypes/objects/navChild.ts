@@ -5,20 +5,20 @@ export default defineType({
   title: "Dropdown link",
   type: "object",
   description:
-    "One link inside a navigation dropdown. / Одне посилання всередині випадаючого меню навігації.",
+    "One link inside a navigation dropdown.",
   fields: [
     defineField({
       name: "href",
       title: "Path",
       type: "string",
-      description: "Internal path, e.g. /events. / Внутрішній шлях, напр. /events.",
+      description: "Internal path, e.g. /events.",
       validation: (r) => r.required(),
     }),
     defineField({
       name: "label",
       title: "Label",
       type: "internationalizedArrayString",
-      description: "The link's visible text. / Видимий текст посилання.",
+      description: "The link's visible text.",
       validation: (r) =>
         r.custom((v) =>
           (v as { _key: string; language?: string; value?: string }[] | undefined)?.find((x) => x.language === "en" || x._key === "en")

@@ -17,7 +17,7 @@ export default defineType({
   title: "Shared event labels",
   type: "document",
   description:
-    "Text shared across every event's card and detail page (info labels, ticket button states, share messages). Each event's own title/description/etc. lives on its own document instead. / Текст, спільний для картки та сторінки кожної події (написи інформації, стани кнопки квитків, повідомлення поширення). Власні назва/опис тощо кожної події зберігаються в її документі.",
+    "Text shared across every event's card and detail page (info labels, ticket button states, share messages). Each event's own title/description/etc. lives on its own document instead.",
   fields: [
     defineField({
       name: "labels",
@@ -25,7 +25,7 @@ export default defineType({
       type: "array",
       of: [defineArrayMember({ type: "keyedString" })],
       description:
-        "Each row is one shared piece of text, identified by its key. Do not rename keys or reorder rows into new keys. / Кожен рядок — один спільний напис, визначений своїм ключем. Не перейменовуйте ключі та не додавайте нові рядки з іншими ключами.",
+        "Each row is one shared piece of text, identified by its key. Do not rename keys or reorder rows into new keys.",
     }),
   ],
   preview: {

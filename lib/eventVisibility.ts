@@ -1,4 +1,4 @@
-import type { RorumEvent } from "@/lib/data";
+import type { RorumEvent } from "@/lib/eventTypes";
 import type { Locale } from "@/lib/i18n";
 
 /**

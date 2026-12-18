@@ -1,12 +1,11 @@
 import type { Image } from "sanity";
 import {
-  events as staticEvents,
   DEFAULT_SHARE_ACTIONS,
   type RorumEvent,
   type ShareAction,
   type ShareActionType,
   type TicketProviderInfo,
-} from "@/lib/data";
+} from "@/lib/eventTypes";
 import { pickExactLocalized, pickLocalized, type I18nEntry } from "@/lib/sanity-i18n";
 import type { Locale } from "@/lib/i18n";
 import { computeDurationFromTimeRange, parseDurationText, type EventDuration } from "@/lib/eventDuration";
@@ -14,12 +13,6 @@ import { sanityEventImageAttr, sanityEventDetailHeroImageAttr } from "@/sanity/l
 import { urlForImage } from "@/sanity/lib/image";
 import { normalizeEventLanguages } from "@/lib/eventLanguage";
 
-// Used only when a Sanity event has no uploaded image asset of its own —
-// looked up by slug so an editor who hasn't uploaded a banner yet still
-// sees *a* picture rather than a broken one. Once an image is uploaded in
-// Studio, `urlForImage(doc.image)` below takes priority over this.
-const staticBySlug = new Map(staticEvents.map((e) => [e.slug, e]));
-const DEFAULT_EVENT_IMAGE = "/images/hero.jpg";
 const DEFAULT_ARRIVAL_TEXT = "Please arrive 5-10 minutes before the event begins.";
 
 type Localized = I18nEntry<string>[] | null | undefined;
@@ -33,7 +26,7 @@ export interface SanityEventLike {
   title?: Localized;
   image?: (Image & { alt?: Localized }) | null;
   // Decorative Event Detail hero background — deliberately independent from
-  // `image` above (see lib/data.ts's "TWO INDEPENDENT IMAGE CONCERNS"
+  // `image` above (see lib/eventTypes.ts's "TWO INDEPENDENT IMAGE CONCERNS"
   // comment). Plain image, no `alt` subfield: it's rendered alt="" /
   // aria-hidden="true", never a real accessible name.
   detailHeroImage?: Image | null;
@@ -80,22 +73,18 @@ function isShareActionType(value: string | null | undefined): value is ShareActi
 
 export function sanityEventToRorumEvent(doc: SanityEventLike, locale: Locale, editable = false): RorumEvent {
   const slug = doc.slug?.current ?? "";
-  const fallback = staticBySlug.get(slug);
 
-  // The uploaded Sanity image always wins when present; only an event with
-  // no image asset of its own falls back to a matching static event's
-  // `/public` path, and only then to the generic placeholder.
+  // No uploaded image means no image: the card/hero render an empty area of
+  // the same size instead of a placeholder photo.
   const sanityImageBuilder = urlForImage(doc.image);
-  const sanityImageUrl = sanityImageBuilder?.width(1200).url();
+  const image = sanityImageBuilder?.width(1200).url();
   const sanitySocialImageUrl = sanityImageBuilder?.width(1200).height(630).fit("crop").url();
-  const image = sanityImageUrl ?? fallback?.image ?? DEFAULT_EVENT_IMAGE;
-  const imageAlt = pickLocalized(doc.image?.alt, locale) ?? fallback?.imageAlt ?? undefined;
-  const imageEditAttr = sanityImageUrl ? sanityEventImageAttr(editable, doc._id) : undefined;
+  const imageAlt = pickLocalized(doc.image?.alt, locale) ?? undefined;
+  const imageEditAttr = image ? sanityEventImageAttr(editable, doc._id) : undefined;
 
   // Decorative Event Detail hero background — independent field, independent
   // fallback. Falls back onto the already-computed `image` (banner) URL
-  // above, NOT onto DEFAULT_EVENT_IMAGE directly and NOT onto `doc.image` a
-  // second time, so an already-published event with no `detailHeroImage`
+  // above (undefined when there is no banner either), so an already-published event with no `detailHeroImage`
   // asset of its own renders pixel-identical to before this field existed —
   // no content migration required. The `data-sanity` overlay only targets
   // `detailHeroImage` itself when this event has its own asset there;
@@ -107,14 +96,14 @@ export function sanityEventToRorumEvent(doc: SanityEventLike, locale: Locale, ed
     ? sanityEventDetailHeroImageAttr(editable, doc._id)
     : imageEditAttr;
 
-  const address = doc.address ?? getLegacyDetail(doc, "Address") ?? fallback?.address ?? "";
+  const address = doc.address ?? getLegacyDetail(doc, "Address") ?? "";
 
   const duration: EventDuration | undefined =
     doc.duration?.value && doc.duration.unit
       ? { value: doc.duration.value, unit: doc.duration.unit }
-      : parseDurationText(getLegacyDetail(doc, "Duration")) ?? computeDurationFromTimeRange(doc.time) ?? fallback?.duration;
+      : parseDurationText(getLegacyDetail(doc, "Duration")) ?? computeDurationFromTimeRange(doc.time);
 
-  const arrival = pickLocalized(doc.arrival, locale) ?? getLegacyDetail(doc, "Arrival") ?? fallback?.arrival ?? DEFAULT_ARRIVAL_TEXT;
+  const arrival = pickLocalized(doc.arrival, locale) ?? getLegacyDetail(doc, "Arrival") ?? DEFAULT_ARRIVAL_TEXT;
 
   // `labelExactLocale`/`labelEnglish`: exact-locale-only (no fallback of any
   // kind), whitespace-only treated as unset — a blank translation shouldn't
@@ -124,13 +113,12 @@ export function sanityEventToRorumEvent(doc: SanityEventLike, locale: Locale, ed
   const rawExactLabel = pickExactLocalized(doc.ticketProviderInfo?.label, locale);
   const rawEnglishLabel = pickExactLocalized(doc.ticketProviderInfo?.label, "en");
   const ticketProviderInfo: TicketProviderInfo = {
-    label: pickLocalized(doc.ticketProviderInfo?.label, locale) ?? fallback?.ticketProviderInfo?.label ?? "Ticket provider",
+    label: pickLocalized(doc.ticketProviderInfo?.label, locale) ?? "Ticket provider",
     labelExactLocale: rawExactLabel?.trim() ? rawExactLabel : undefined,
     labelEnglish: rawEnglishLabel?.trim() ? rawEnglishLabel : undefined,
     value:
       pickLocalized(doc.ticketProviderInfo?.value, locale) ??
       doc.ticketProvider ??
-      fallback?.ticketProviderInfo?.value ??
       "Billetto",
   };
 
@@ -142,43 +130,38 @@ export function sanityEventToRorumEvent(doc: SanityEventLike, locale: Locale, ed
           label: pickLocalized(a.label, locale) ?? a.type,
           enabled: a.enabled ?? true,
         }))
-    : (fallback?.shareActions ?? DEFAULT_SHARE_ACTIONS);
+    : DEFAULT_SHARE_ACTIONS;
 
   return {
     slug,
-    title: pickLocalized(doc.title, locale) ?? fallback?.title ?? "",
-    date: doc.date ?? fallback?.date ?? "",
-    time: doc.time ?? fallback?.time ?? "",
-    price: doc.price ?? fallback?.price ?? "",
+    title: pickLocalized(doc.title, locale) ?? "",
+    date: doc.date ?? "",
+    time: doc.time ?? "",
+    price: doc.price ?? "",
     address,
-    language: normalizeEventLanguages(doc.language ?? fallback?.language ?? ["English"]),
-    formattedDescription: pickLocalized(doc.formattedDescription, locale) ?? fallback?.formattedDescription,
+    language: normalizeEventLanguages(doc.language ?? ["English"]),
+    formattedDescription: pickLocalized(doc.formattedDescription, locale),
     included:
       doc.included?.map((b) => pickLocalized(b.text, locale) ?? "").filter(Boolean) ??
-      fallback?.included ??
       [],
     whatToExpect:
       pickLocalized(doc.whatToExpect, locale)
         ?.split(/\r?\n/)
         .map((line) => line.trim())
         .filter(Boolean) ??
-      fallback?.whatToExpect ??
       [],
     duration,
     arrival,
     ticketProviderInfo,
     shareActions,
-    // A Billetto-connected event's buy destination is its Billetto link
-    // (filled in by lib/eventAvailability.ts) — so DON'T let the static
-    // fallback's own `ticketUrl` (often the generic "https://billetto.dk/"
-    // placeholder) leak in and win over it. Non-connected events keep the
-    // existing fallback behaviour.
-    ticketUrl: doc.ticketUrl ?? (doc.billettoEventUrl?.trim() ? "" : fallback?.ticketUrl) ?? "",
+    // A Billetto-connected event's buy destination is its Billetto link,
+    // filled in by lib/eventAvailability.ts.
+    ticketUrl: doc.ticketUrl ?? "",
     billettoEventUrl: doc.billettoEventUrl?.trim() || undefined,
-    ticketButtonLabel: pickLocalized(doc.ticketButtonLabel, locale) ?? fallback?.ticketButtonLabel,
-    calendarUrl: doc.calendarUrl ?? fallback?.calendarUrl ?? "",
-    waitlistUrl: doc.waitlistUrl ?? fallback?.waitlistUrl ?? "",
-    isSoldOut: doc.isSoldOut ?? fallback?.isSoldOut ?? false,
+    ticketButtonLabel: pickLocalized(doc.ticketButtonLabel, locale),
+    calendarUrl: doc.calendarUrl ?? "",
+    waitlistUrl: doc.waitlistUrl ?? "",
+    isSoldOut: doc.isSoldOut ?? false,
     image,
     socialImageUrl: sanitySocialImageUrl,
     imageAlt,
@@ -188,7 +171,7 @@ export function sanityEventToRorumEvent(doc: SanityEventLike, locale: Locale, ed
     imageEditAttr,
     detailHeroImage: detailHeroImageUrl,
     detailHeroImageEditAttr,
-    ticketsLeft: doc.ticketsLeft ?? fallback?.ticketsLeft,
+    ticketsLeft: doc.ticketsLeft ?? undefined,
     seo: {
       title: pickLocalized(doc.seo?.title, locale) ?? undefined,
       description: pickLocalized(doc.seo?.description, locale) ?? undefined,

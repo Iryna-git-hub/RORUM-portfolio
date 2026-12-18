@@ -5,7 +5,6 @@ import { EventsClientPage } from "@/components/EventsClientPage";
 import { defaultEventCardMessages, resolveEventCardMessages, type EventCardMessages } from "@/components/EventCard";
 import { defaultEventFilterLabels, defaultEventsEmptyStateText, type EventsEmptyStateText } from "@/shared/eventFilterDefinitions";
 import { Container, CTASection, SectionHeader } from "@/components/ui";
-import { events as staticEvents } from "@/lib/data";
 import { localizedPageMetadata } from "@/lib/seo";
 import { isLocale, type Locale } from "@/lib/i18n";
 import { pickLocalized } from "@/lib/sanity-i18n";
@@ -57,12 +56,12 @@ function availableEventLanguagesOf(events: { language: string[] }[]): string[] {
 
 async function getData(locale: Locale, editable = false) {
   if (!isSanityConfigured) {
-    const upcomingStatic = staticEvents.filter((event) => isUpcomingEvent(event));
+    // No CMS, no events: the page shows its normal empty state.
     return {
       ...fallback,
-      events: upcomingStatic,
+      events: [],
       filters: defaultEventFilterLabels,
-      languageOptionOrder: resolveOrderedEventLanguageOptions(undefined, locale, availableEventLanguagesOf(upcomingStatic)),
+      languageOptionOrder: resolveOrderedEventLanguageOptions(undefined, locale, []),
       faqQuestion: defaultFormMessages.faqQuestion,
       faqLabel: defaultFormMessages.faqLabel,
       eventCardMessages: defaultEventCardMessages,

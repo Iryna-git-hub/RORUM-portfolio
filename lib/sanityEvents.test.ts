@@ -61,19 +61,20 @@ describe("sanityEventToRorumEvent — detailHeroImage (Event Detail background)"
     expect(result.detailHeroImage).not.toBe("/images/hero.jpg");
   });
 
-  it("falls back to the banner URL even when neither image nor a static-seed fallback exists (no content migration required)", () => {
+  it("leaves both images empty (no placeholder photo) when the event has no image at all", () => {
     const doc: SanityEventLike = {
       _id: "event-2",
       slug: { current: "brand-new-event-no-images-at-all" },
       title: [{ _key: "en", language: "en", value: "Brand new event" }],
-      // No `image` asset and no matching static-seed fallback for this slug.
+      // No `image` and no `detailHeroImage` asset.
     };
 
     const result = sanityEventToRorumEvent(doc, "en");
 
-    // Both should degrade together to the same final safety net.
-    expect(result.detailHeroImage).toBe(result.image);
-    expect(result.detailHeroImage).toBe("/images/hero.jpg");
+    expect(result.image).toBeUndefined();
+    expect(result.detailHeroImage).toBeUndefined();
+    expect(result.socialImageUrl).toBeUndefined();
+    expect(result.imageEditAttr).toBeUndefined();
   });
 });
 

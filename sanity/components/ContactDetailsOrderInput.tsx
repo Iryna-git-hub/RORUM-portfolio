@@ -188,14 +188,11 @@ export function ContactDetailsOrderInput(props: ArrayOfObjectsInputProps) {
           </Text>
           <Text size={1} muted>
             The heading above is edited here on Contact; the actual Instagram/Facebook links are edited in one shared
-            place, also used by the site&rsquo;s header and footer. / Заголовок вище редагується тут, на сторінці
-            контактів; самі посилання на Instagram/Facebook редагують в одному спільному місці, яке також
-            використовують шапка і підвал сайту.
+            place, also used by the site&rsquo;s header and footer.
           </Text>
           {socialLinksSummary === undefined ? null : socialLinksSummary.length === 0 ? (
             <Text size={1} muted>
-              No social links are currently shown anywhere on the site. / Наразі жодні посилання на соцмережі на сайті
-              не показуються.
+              No social links are currently shown anywhere on the site.
             </Text>
           ) : (
             <Text size={1} muted>
@@ -213,12 +210,11 @@ export function ContactDetailsOrderInput(props: ArrayOfObjectsInputProps) {
           Contact details shown on this page
         </Text>
         <Text size={1} muted>
-          Choose which details appear and in what order, using Up/Down below each one. / Виберіть, які контактні дані
-          показувати і в якому порядку — кнопками «Вгору»/«Вниз» під кожним пунктом.
+          Choose which details appear and in what order, using Up/Down below each one.
         </Text>
         {detailMembers.length === 0 ? (
           <Text size={1} muted>
-            No contact details are shown on the page right now. / Наразі жодні контактні дані на сторінці не показуються.
+            No contact details are shown on the page right now.
           </Text>
         ) : null}
         {detailMembers.map((m, index) => {
@@ -238,7 +234,7 @@ export function ContactDetailsOrderInput(props: ArrayOfObjectsInputProps) {
                     </Text>
                   ) : (
                     <Text size={1} muted>
-                      Not set yet — set it in Contact information. / Ще не заповнено — заповніть у Контактній інформації.
+                      Not set yet — set it in Contact information.
                     </Text>
                   )}
                 </Stack>
@@ -284,8 +280,7 @@ export function ContactDetailsOrderInput(props: ArrayOfObjectsInputProps) {
           </Text>
           <Text size={1} muted>
             The actual address, phone number and email are edited in one shared place, also used by the site&rsquo;s
-            footer. / Саму адресу, телефон і email редагують в одному спільному місці, яке також використовує підвал
-            сайту.
+            footer.
           </Text>
           <Box>
             <Button as={IntentLink} intent="edit" params={{ id: "contactInfo", type: "contactInfo" }} text="Edit shared contact information" tone="primary" mode="ghost" />

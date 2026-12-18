@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-const EVENT_SLUG = "community-reset-night";
-const SOCIAL_IMAGE_ASSET = "8190a2ea174619553f3bf1bb2b497b879ce7f5f8";
+const EVENT_SLUG = "pitch-practice-evening";
+const SOCIAL_IMAGE_ASSET = "a4ed040e74243541c5193524ac6bf1bd8dec6ed8";
 // Project id and dataset come from .env.local (loaded by playwright.config.ts),
 // so the expected image URL follows whichever Sanity project the site reads.
 const SANITY_IMAGE_PATH = `cdn.sanity.io/images/${process.env.NEXT_PUBLIC_SANITY_PROJECT_ID}/${process.env.NEXT_PUBLIC_SANITY_DATASET}`;
@@ -21,27 +21,27 @@ const cases = [
   {
     locale: "en",
     route: `/events/${EVENT_SLUG}`,
-    title: "Community reset night | RORUM",
+    title: "Pitch practice evening | RORUM",
     description:
-      "Community reset night brings people together around a simple hosted format with thoughtful pacing, a calm room setup and space for useful conversation.",
+      "Pitch practice evening brings people together around a simple hosted format with thoughtful pacing, a calm room setup and space for useful conversation.",
   },
   {
     locale: "da",
     route: `/da/events/${EVENT_SLUG}`,
-    title: "Fællesskabets resetaften | RORUM",
+    title: "Pitch-øvelsesaften | RORUM",
     description:
-      "Fællesskabets resetaften samler mennesker om et enkelt værtsformat med gennemtænkt tempo, en rolig rumindretning og plads til nyttig samtale.",
+      "Pitch-øvelsesaften samler mennesker om et enkelt værtsformat med gennemtænkt tempo, en rolig rumindretning og plads til nyttig samtale.",
   },
   {
     locale: "uk",
     route: `/uk/events/${EVENT_SLUG}`,
-    title: "Вечір перезавантаження спільноти | RORUM",
+    title: "Вечір відпрацювання пітчів | RORUM",
     description:
-      "Вечір перезавантаження спільноти об'єднує людей у простому організованому форматі з продуманим темпом, спокійним облаштуванням простору та місцем для змістовних розмов.",
+      "Вечір відпрацювання пітчів об'єднує людей у простому організованому форматі з продуманим темпом, спокійним облаштуванням простору та місцем для змістовних розмов.",
   },
 ] as const;
 
-test.describe("Community Reset Night share metadata", () => {
+test.describe("Pitch Practice Evening share metadata", () => {
   test("the explicit social image is publicly accessible to an anonymous crawler", async ({ request }) => {
     const response = await request.head(SOCIAL_IMAGE_URL);
     expect(response.status()).toBe(200);

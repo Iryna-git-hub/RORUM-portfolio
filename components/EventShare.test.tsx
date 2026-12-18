@@ -2,7 +2,7 @@ import { describe, expect, it, afterEach, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
 import { EventShare } from "./EventShare";
-import type { ShareAction } from "@/lib/data";
+import type { ShareAction } from "@/lib/eventTypes";
 
 afterEach(() => cleanup());
 

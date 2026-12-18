@@ -10,7 +10,7 @@ import {
 import { EventsPaginatedList } from "@/components/EventsPaginatedList";
 import type { EventFilterLabels, EventsEmptyStateText } from "@/shared/eventFilterDefinitions";
 import type { EventCardMessages } from "@/components/EventCard";
-import type { RorumEvent } from "@/lib/data";
+import type { RorumEvent } from "@/lib/eventTypes";
 import { isUpcomingEvent } from "@/lib/eventVisibility";
 import { useLocale } from "@/lib/useLocale";
 import { eventMatchesLanguage, flattenAvailableEventLanguages } from "@/lib/eventLanguage";

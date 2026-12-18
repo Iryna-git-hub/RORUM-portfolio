@@ -8,13 +8,13 @@ export default defineType({
   title: "Paragraph",
   type: "object",
   description:
-    "One paragraph in a list of paragraphs (e.g. intro paragraphs, closing copy). / Один абзац у списку абзаців (напр. вступні абзаци, завершальний текст).",
+    "One paragraph in a list of paragraphs (e.g. intro paragraphs, closing copy).",
   fields: [
     defineField({
       name: "text",
       title: "Text",
       type: "internationalizedArrayText",
-      description: "The paragraph's text. / Текст абзацу.",
+      description: "The paragraph's text.",
     }),
   ],
   preview: {

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { events, pages } from "@/lib/data";
+import { pages } from "@/lib/data";
 import { locales, localeTags, localizedHref, isLocale, type Locale } from "@/lib/i18n";
 import { getSeoSiteDefaults } from "@/lib/siteSettings";
 import { isSanityConfigured } from "@/sanity/env";
@@ -61,26 +61,14 @@ const BUILD_FALLBACK_DATE = new Date();
  * request scope, and must never list draft URLs). Each event expands into a URL only for
  * the locales listed in its own `visibleLocales` ("Show on website
  * languages"): a deselected or unmigrated (no `visibleLocales` at all)
- * locale never gets a sitemap entry. Falls back to the hardcoded static
- * `events` array (all 3 locales, unchanged) only when Sanity itself isn't
- * configured — the same fallback tier every other Events code path uses.
+ * locale never gets a sitemap entry. Without Sanity configured there are no
+ * event entries, matching the empty Events pages.
  * `lastModified` uses each event's own `_updatedAt` — not `new Date()`
  * recomputed on every sitemap regeneration, which would make every event
  * look freshly changed on every crawl regardless of whether it actually was.
  */
 async function getEventSitemapEntries(siteUrl: string): Promise<MetadataRoute.Sitemap> {
-  if (!isSanityConfigured) {
-    return events.flatMap((event) => {
-      const path = `/events/${event.slug}`;
-      return locales.map((locale) => ({
-        url: buildUrl(siteUrl, localizedHref(path, locale)),
-        lastModified: BUILD_FALLBACK_DATE,
-        changeFrequency: "monthly" as const,
-        priority: 0.6,
-        alternates: { languages: languageAlternates(siteUrl, path) },
-      }));
-    });
-  }
+  if (!isSanityConfigured) return [];
 
   const { data } = await sanityFetchStatic({ query: allEventsForSitemapQuery });
   return (data ?? []).flatMap((event) => {

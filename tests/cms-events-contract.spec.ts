@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { createClient } from "@sanity/client";
 import { localizedHref } from "@/lib/i18n";
+import { SAMPLE_EVENT_ROUTE } from "./routes";
 
 /**
  * Read-only schema-to-frontend connection proof for the Events system —
@@ -11,8 +12,8 @@ import { localizedHref } from "@/lib/i18n";
  * no write token, safe to run against production at any time.
  *
  * Data-driven, not one-test-per-field-per-event: a fixed set of
- * REPRESENTATIVE_SLUGS (one available event, one sold-out event, one
- * long-standing baseline event already used elsewhere in this test suite)
+ * REPRESENTATIVE_SLUGS (one available event and the baseline event already
+ * used elsewhere in this test suite)
  * is exercised across all 3 locales for full render-vs-Sanity proof, then a
  * separate structural-only pass checks every published event document's
  * required fields with hard assertions (never `test.skip(!value, "no
@@ -74,13 +75,13 @@ const LOCALES = ["en", "da", "uk"] as const;
 //   event's date). The cross-page-consistency test does NOT use these pinned
 //   slugs — it resolves the first currently-listed event dynamically, so it
 //   keeps working whatever's in the dataset (see that test).
-// - SOLD_OUT: isSoldOut === true live.
 // - BASELINE: the same event tests/routes.ts's SAMPLE_EVENT_ROUTE already uses
 //   elsewhere in this suite (interactions/breakpoints/locale/visual specs).
-const AVAILABLE_SLUG = "mindful-morning-yoga";
-const SOLD_OUT_SLUG = "freelance-morning-salon";
-const BASELINE_SLUG = "copenhagen-makers-dinner";
-const REPRESENTATIVE_SLUGS = [AVAILABLE_SLUG, SOLD_OUT_SLUG, BASELINE_SLUG];
+// No live event is sold out, so the sold-out branch below only runs if one
+// becomes sold out; sold-out rendering is unit-tested in EventCard.test.tsx.
+const AVAILABLE_SLUG = "linkedin-profile-lab";
+const BASELINE_SLUG = SAMPLE_EVENT_ROUTE.split("/").pop()!;
+const REPRESENTATIVE_SLUGS = [AVAILABLE_SLUG, BASELINE_SLUG];
 
 const eventQuery = `*[_type == "event" && slug.current == $slug][0]{
   "slug": slug.current, title, date, time, price, isSoldOut, ticketUrl, ticketsLeft,
